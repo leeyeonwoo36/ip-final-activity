@@ -1,0 +1,6 @@
+{
+  "name": "ip-final-activity",
+  "private": true,
+  "description": "국제 정치 기말고사 이후 심화 탐구 활동 — 모의 외교 게임과 차시별 발표 슬라이드",
+  "engines": { "node": ">=18" }
+}
