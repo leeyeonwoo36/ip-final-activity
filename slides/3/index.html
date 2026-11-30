@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3차시 1904 대한제국 외교</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: 수행평가 안내 자료처럼 단정하고 공식적인 발표
+IDEA: 회의 진행 안내판 — 진행 순서 막대, 조항표, 큰 타이머
+PICTURE: 각 단계의 큰 카운트다운과 진행 막대가 슬라이드의 주인공
+COLOUR and TYPE: #F2F2F3 바탕, #1D2D3D 남색, #3F6282 강철 청색, 숫자는 좁은 산세리프
+LAYOUT: 1920×1080 고정 캔버스를 화면에 맞춰 축소, 좌상단 차시 표시·우상단 협의체 표시
+*/
+:root{--bg:#f2f2f3;--ink:#1b2330;--sub:#5d6878;--rule:#cfd5de;--navy:#1d2d3d;--steel:#3f6282;--steel2:#5b7ea0;--pale:#e4e9ef;--warn:#c98b2b;--over:#b5483a}
+*{box-sizing:border-box;margin:0;min-width:0}
+html,body{height:100%;background:#0e141b;overflow:hidden}
+body{font-family:'IBM Plex Sans KR',system-ui,sans-serif;color:var(--ink);word-break:keep-all}
+.num{font-family:'Barlow Semi Condensed','IBM Plex Sans KR',sans-serif;font-variant-numeric:tabular-nums}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center}
+.slide{position:absolute;inset:0;background:var(--bg);padding:110px 136px 120px;display:none;flex-direction:column}
+.slide.on{display:flex;animation:fi .35s ease both}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+.slide.dark{background:var(--navy);color:#e9eef4}
+.lt,.rt{position:absolute;top:84px;font-size:26px;color:var(--steel);font-weight:500}
+.lt{left:136px}.rt{right:136px}
+.dark .lt,.dark .rt{color:#8fb0cf}
+h1.t{font-size:76px;line-height:1.1;letter-spacing:-1.5px;font-weight:700;margin:34px 0 0}
+.lead{font-size:32px;color:var(--sub);margin-top:16px;line-height:1.45}
+.body{flex:1;display:flex;flex-direction:column;justify-content:flex-start;margin-top:48px;gap:28px}
+.cols{display:grid;gap:28px}
+.c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:1fr 1fr 1fr}.c4{grid-template-columns:repeat(4,1fr)}.c5{grid-template-columns:repeat(5,1fr)}
+.box{border:1.5px solid var(--rule);padding:30px 32px;background:transparent}
+.box.hi{border-color:var(--steel)}
+.box.fill{background:var(--navy);border-color:var(--navy);color:#e9eef4}
+.box h3{font-size:34px;line-height:1.25;margin-bottom:14px;font-weight:700}
+.box.hi h3{color:var(--steel)}
+.box p,.box li{font-size:29px;line-height:1.5}
+.box .k{font-size:22px;color:var(--steel);font-weight:600;margin-bottom:6px}
+.box.fill .k{color:#9fc0de}
+.box ul{padding-left:30px}.box li+li{margin-top:6px}
+.sm{font-size:24px;color:var(--sub);line-height:1.5}
+.dark .sm{color:#aebccb}
+table.tb{width:100%;border-collapse:collapse;font-size:27px}
+table.tb th{text-align:left;font-size:22px;color:var(--steel);font-weight:600;padding:12px 14px;border-bottom:2px solid var(--steel)}
+table.tb td{padding:14px 14px;border-bottom:1px solid var(--rule);vertical-align:top;line-height:1.45}
+table.tb td.no{font-family:'Barlow Semi Condensed';font-size:34px;font-weight:700;color:var(--steel);width:70px}
+table.tb td.r{text-align:right;white-space:nowrap}
+.tag{display:inline-block;font-size:20px;border:1.5px solid var(--rule);padding:2px 10px;color:var(--sub);white-space:nowrap}
+.tag.c7{border-color:var(--over);color:var(--over)}
+/* cover */
+.cover{padding:0;flex-direction:row}
+.cover .l{flex:1.05;padding:110px 136px;display:flex;flex-direction:column}
+.cover .r{flex:1;background:var(--navy);color:#e9eef4;padding:110px 110px;display:flex;flex-direction:column;justify-content:space-between}
+.cover .big{font-size:150px;font-weight:700;letter-spacing:-4px;line-height:1.02;margin-top:150px}
+.cover .q{font-size:36px;color:var(--sub);margin-top:26px;line-height:1.45}
+.cover .meta{display:flex;gap:18px;margin-top:auto}
+.cover .meta div{border:1.5px solid var(--rule);padding:16px 22px;font-size:24px}
+.cover .meta b{display:block;font-size:20px;color:var(--steel);font-weight:600}
+.cover .r .n{font-family:'Barlow Semi Condensed';font-size:260px;line-height:.9;font-weight:700;color:#5b7ea0}
+.cover .r p{font-size:30px;line-height:1.5;color:#c9d5e1}
+/* section */
+.sec{flex-direction:row;align-items:center;gap:90px;padding-top:0}
+.sec .n{font-family:'Barlow Semi Condensed';font-size:300px;font-weight:700;color:var(--steel2);line-height:.85}
+.sec h2{font-size:92px;font-weight:700;letter-spacing:-1.5px}
+.sec .s{font-size:34px;color:#aebccb;margin-top:12px}
+.sec .q{font-size:36px;margin-top:40px;line-height:1.5;color:#e9eef4}
+/* timeline */
+.tl{display:flex;flex-direction:column;gap:12px}
+.tl .grp{display:flex;gap:6px}
+.tl .grp div{font-size:24px;font-weight:600;border-bottom:2.5px solid var(--steel);padding-bottom:8px}
+.tl .bar{display:flex;gap:6px;height:150px}
+.tl .seg{border:1.5px solid var(--rule);padding:16px 16px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.tl .seg b{font-size:25px;line-height:1.25}
+.tl .seg span{font-family:'Barlow Semi Condensed';font-size:30px;color:var(--steel)}
+.tl .seg.hi{background:var(--steel);border-color:var(--steel);color:#fff}
+.tl .seg.hi span{color:#dbe7f2}
+.tl .ticks{position:relative;height:34px}
+.tl .ticks i{position:absolute;font-style:normal;font-family:'Barlow Semi Condensed';font-size:24px;color:var(--sub);transform:translateX(-50%)}
+/* timer */
+.tm{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;flex:1;margin-top:44px}
+.tm .info{display:flex;flex-direction:column;gap:22px}
+.tm .clockbox{background:var(--navy);color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:40px;gap:26px}
+.tm .clk{font-family:'Barlow Semi Condensed';font-size:250px;font-weight:600;line-height:1;letter-spacing:2px}
+.tm .clk.warn{color:#f0c674}.tm .clk.over{color:#ff9d8a}
+.tm .st{font-size:28px;color:#aebccb;min-height:40px}
+.tm .prog{width:100%;height:16px;background:#2c4157}
+.tm .prog i{display:block;height:100%;width:0;background:#8fb0cf;transition:width .4s linear}
+.tm .btns{display:flex;gap:16px}
+.tm .btns button{font:600 30px 'IBM Plex Sans KR';padding:18px 38px;border:2px solid #4e6884;background:transparent;color:#fff;cursor:pointer;min-width:150px}
+.tm .btns button.go{background:#3f6282;border-color:#3f6282}
+.tm .btns button.small{min-width:0;padding:18px 22px;font-size:26px}
+.tm .btns button:focus-visible{outline:3px solid #f0c674;outline-offset:3px}
+.steps{display:flex;flex-direction:column;gap:0}
+.steps div{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:16px 0;border-top:1px solid var(--rule);font-size:28px;line-height:1.45}
+.steps div:first-child{border-top:0}
+.steps b{font-family:'Barlow Semi Condensed';font-size:34px;color:var(--steel)}
+.row{display:flex;gap:16px;align-items:center}
+.pill{display:inline-block;font-size:22px;padding:4px 14px;border:1.5px solid var(--steel);color:var(--steel);font-weight:600}
+.pill.free{border-color:var(--warn);color:var(--warn)}
+/* nav */
+#nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:8px;padding:10px;opacity:.15;transition:opacity .2s;z-index:3}
+#nav:hover,#nav:focus-within{opacity:1}
+#nav button{font:14px 'IBM Plex Sans KR';background:#1d2d3d;color:#fff;border:1px solid #3c5068;padding:8px 14px;cursor:pointer;min-height:40px}
+#nav span{color:#c9d5e1;font:14px 'Barlow Semi Condensed';align-self:center;min-width:64px;text-align:center}
+@media (prefers-reduced-motion:reduce){.slide.on{animation:none}.tm .prog i{transition:none}}
+</style></head><body>
+<div id="stage"><section class="slide cover"><div class="l"><div class="lt" style="position:static;font-size:26px">2026 · 2학년 국제 정치 · 기말고사 이후 심화 탐구</div>
+<div class="big">1904<br>중립</div><div class="q">약소국의 중립 선언은 어떤 조건에서 지켜질 수 있는가</div><div class="meta"><div><b>시간</b>90분</div><div><b>형식</b>웹 게임</div><div><b>구성</b>2판 × 4턴</div></div></div>
+<div class="r"><div style="font-size:26px;color:#8fb0cf;text-align:right">3차시 · 90분</div><div><div class="n">03</div><p>러일전쟁 직전의 대한제국 외교를 두 번 진행합니다.<br>한 번은 실제 조건, 한 번은 조건 카드를 적용해서.</p></div></div></section><section class="slide "><div class="lt">3차시 · 1904 대한제국</div><div class="rt">기말고사 이후 심화 탐구</div><h1 class="t">오늘 한눈에 보기</h1><div class="body"><div class="cols c4"><div class="box hi"><div class=k>역할 1</div><h3>외부대신</h3><p>매 턴 외교 결정을 내려 고종께 올린다.</p><p class="sm" style="margin-top:12px">초점 — 중립을 지킬 조건 찾기</p></div>
+<div class="box hi"><div class=k>역할 2</div><h3>대러 교섭 담당</h3><p>러시아 공사를 면담하고 러시아의 의도를 보고한다.</p><p class="sm" style="margin-top:12px">초점 — 러시아 변수</p></div>
+<div class="box hi"><div class=k>역할 3</div><h3>대일·대영미 교섭 담당</h3><p>일본·영국·미국 공사를 면담하고 보고한다.</p><p class="sm" style="margin-top:12px">초점 — 일본과 영미 변수</p></div>
+<div class="box hi"><div class=k>역할 4</div><h3>고종</h3><p>결정을 재가하거나 수정을 지시한다. 턴마다 밀지 1회, 공사 알현 1회.</p><p class="sm" style="margin-top:12px">김수 · 세특 기재 없음</p></div></div>
+<div class="box fill"><div class=k>AI가 맡는 것</div><p>일본·러시아·영국·미국 공사, 사건 전개, 결과 판정, 같은 시점의 실제 역사 안내</p></div></div></section><section class="slide "><div class="lt">3차시 · 1904 대한제국</div><div class="rt">기말고사 이후 심화 탐구</div><h1 class="t">1903~1904년, 무엇이 맞서고 있었나</h1><div class="body"><div class="cols c4"><div class="box hi"><div class=k>하야시 곤스케 공사</div><h3>일본</h3><p>한반도를 러시아에 대한 안보선으로 봄. 영일동맹(1902)으로 영국의 지원 확보.</p></div>
+<div class="box hi"><div class=k>파블로프 공사</div><h3>러시아</h3><p>만주의 이익을 지키며 압록강 일대(용암포)로 영향력 확대. 극동 전력은 아직 부족.</p></div>
+<div class="box hi"><div class=k>조던 공사</div><h3>영국</h3><p>러시아의 남하 저지가 우선. 대한제국 중립을 위해 일본과 맞설 의지는 약함.</p></div>
+<div class="box hi"><div class=k>알렌 공사</div><h3>미국</h3><p>운산 금광 등 경제 이권은 있으나 군사 개입 의사는 없음. 정부는 대체로 일본에 우호적.</p></div></div>
+<div class="box fill"><div class=k>면담의 요령</div><p>면담은 공사에게 직접 질문하는 방식입니다. 공사는 자국 이익에 따라 말하고 속내를 다 드러내지 않습니다. 답 아래 '단서'를 놓치지 마세요.</p></div></div></section><section class="slide "><div class="lt">3차시 · 1904 대한제국</div><div class="rt">기말고사 이후 심화 탐구</div><h1 class="t">지표 여섯 개와 턴 네 개</h1><div class="body"><div class="cols c2"><div class="box hi"><h3>지표 (0~100)</h3><table class="tb"><tr><th>지표</th><th>의미</th></tr><tr><td>주권 보전</td><td>높을수록 좋음</td></tr><tr><td>일본의 압박</td><td>높을수록 위험</td></tr><tr><td>러시아 개입 의지</td><td>일본 견제력</td></tr><tr><td>영미의 관심</td><td>국제적 지지 가능성</td></tr><tr><td>국내 안정</td><td>결정을 밀고 갈 힘</td></tr><tr><td>군사 방어력</td><td>선언을 뒷받침할 힘</td></tr></table></div>
+<div class="box "><h3>한 판 = 4턴</h3><table class="tb"><tr><th style=width:70px>턴</th><th>시점과 상황</th></tr><tr><td class=no>1</td><td>1903년 12월 — 러일 교섭 교착</td></tr><tr><td class=no>2</td><td>1904년 1월 — 중립을 선언할 것인가</td></tr><tr><td class=no>3</td><td>1904년 2월 8~9일 — 개전, 일본군 상륙</td></tr><tr><td class=no>4</td><td>1904년 2월 하순 — 의정서 체결 압박</td></tr></table></div></div>
+<div class="sm">한 턴 순서: 브리핑 → 면담(교섭 담당 1인 2회, 고종 알현 1회) → 내부 회의 3분 → 외부대신 결정 → 고종 재가·밀지 → AI 판정과 실제 역사 안내</div></div></section><section class="slide "><div class="lt">3차시 · 1904 대한제국</div><div class="rt">기말고사 이후 심화 탐구</div><h1 class="t">2판 조건 카드</h1><div class="body"><div class="cols c2"><div class="box hi"><div class=k>카드 1</div><h3>열강 공동 보장 조약</h3><p>1903년, 주요 열강이 대한제국의 중립을 공동 보장하는 조약에 서명했다고 가정 — 벨기에의 1839년 런던조약과 같은 형식</p></div>
+<div class="box hi"><div class=k>카드 2</div><h3>자체 방어력 강화</h3><p>근대식 상비군을 2배로 늘리고 인천·부산에 해안 포대를 갖췄다고 가정</p></div>
+<div class="box hi"><div class=k>카드 3</div><h3>영미의 직접 이해관계</h3><p>미국과 영국이 한반도 철도·광산에 대규모 투자를 해, 전쟁터가 되면 큰 손실을 입는다고 가정</p></div>
+<div class="box hi"><div class=k>카드 4</div><h3>일본의 개전 지연</h3><p>재정 압박과 내각 갈등으로 일본이 개전 결정을 1년 늦췄다고 가정</p></div></div>
+<div class="sm">조건 하나만 바꾸고 나머지는 같게 둡니다. 그래야 그 조건이 결과를 바꿨는지 판단할 수 있습니다.</div></div></section><section class="slide "><div class="lt">3차시 · 1904 대한제국</div><div class="rt">기말고사 이후 심화 탐구</div><h1 class="t">3차시 진행 순서 (90분)</h1><div class="body"><div class="tl"><div class="grp"><div style="flex:5">준비</div><div style="flex:60">게임 — 2판</div><div style="flex:25">분석</div></div><div class="bar"><div class="seg " style="flex:5"><b>준비</b><span>5분</span></div><div class="seg hi" style="flex:30"><b>1판 · 실제 조건</b><span>30분</span></div><div class="seg hi" style="flex:30"><b>2판 · 조건 카드</b><span>30분</span></div><div class="seg " style="flex:25"><b>비교 분석</b><span>25분</span></div></div><div class="ticks"><i style="left:0.00%">0</i><i style="left:5.56%">5</i><i style="left:38.89%">35</i><i style="left:72.22%">65</i><i style="left:100.00%">90</i></div></div><div class="cols c3" style="margin-top:20px"><div class="box hi"><h3>한 턴 약 7분</h3><p>브리핑 1 · 면담 2 · 회의 3 · 결정과 판정 1</p></div>
+<div class="box "><h3>결정과 재가</h3><p>외부대신이 결정하고 고종이 재가합니다. 고종의 수정 지시와 밀지도 판정에 반영됩니다.</p></div>
+<div class="box "><h3>실제 역사와 비교</h3><p>판정마다 같은 시점의 실제 역사가 함께 나옵니다.</p></div></div></div></section><section class="slide "><div class="lt">3차시 · 1904 대한제국</div><div class="rt">기말고사 이후 심화 탐구</div><div class="lead" style="margin-top:34px;color:var(--steel);font-weight:600">1단계 · 5분</div><h1 class="t" style="margin-top:6px">준비</h1>
+<div class="tm" data-min="5"><div class="info"><div class="steps"><div><b>1</b><span>게임 첫 화면에서 3차시 선택, 역할 배정</span></div><div><b>2</b><span>지표 초기값과 실제 역사 연표 확인</span></div><div><b>3</b><span>각자 이번 판에서 지키고 싶은 지표 하나 정하기</span></div></div></div>
+<div class="clockbox"><div class="st">시작 전</div><div class="clk num">05:00</div><div class="prog"><i></i></div>
+<div class="btns"><button class="go" data-b="go">시작</button><button data-b="end">종료</button><button class="small" data-b="m">−1분</button><button class="small" data-b="p">+1분</button></div>
+<div class="sm" style="color:#8fa3b8">T 키: 시작·정지</div></div></div></section><section class="slide dark"><div class="lt">3차시 · 1904 대한제국</div><div class="rt">기말고사 이후 심화 탐구</div><div class="sec" style="display:flex;flex:1"><div class="n">01</div><div><h2>1판 · 실제 조건</h2><div class="s">30분 · 4턴</div><div class="q">1903년 말 실제 정세 그대로 시작합니다.<br>여러분의 선택은 역사와 다른 길을 만들 수 있을까요?</div></div></div></section><section class="slide "><div class="lt">3차시 · 1904 대한제국</div><div class="rt">기말고사 이후 심화 탐구</div><div class="lead" style="margin-top:34px;color:var(--steel);font-weight:600">2단계 · 30분</div><h1 class="t" style="margin-top:6px">1판 — 실제 역사 조건</h1>
+<div class="tm" data-min="30"><div class="info"><div class="steps"><div><b>1턴</b><span>1903년 12월 — 러일 교섭 교착</span></div><div><b>2턴</b><span>1904년 1월 — 중립 선언 여부</span></div><div><b>3턴</b><span>1904년 2월 — 개전과 일본군 상륙</span></div><div><b>4턴</b><span>1904년 2월 하순 — 의정서 압박</span></div></div><div class="sm">턴당 약 7분. 내부 회의는 아래 3분 타이머를 쓰세요.</div></div>
+<div class="clockbox"><div class="st">시작 전</div><div class="clk num">30:00</div><div class="prog"><i></i></div>
+<div class="btns"><button class="go" data-b="go">시작</button><button data-b="end">종료</button><button class="small" data-b="m">−1분</button><button class="small" data-b="p">+1분</button></div>
+<div class="sm" style="color:#8fa3b8">T 키: 시작·정지</div></div></div></section><section class="slide "><div class="lt">3차시 · 1904 대한제국</div><div class="rt">기말고사 이후 심화 탐구</div><div class="lead" style="margin-top:34px;color:var(--steel);font-weight:600">턴마다 · 3분</div><h1 class="t" style="margin-top:6px">내부 회의</h1>
+<div class="tm" data-min="3"><div class="info"><div class="steps"><div><b>1</b><span>교섭 담당과 고종이 면담·알현 결과와 단서 보고</span></div><div><b>2</b><span>선택지 세 개와 자유 결정을 비교</span></div><div><b>3</b><span>외부대신이 결정하고, 고종이 재가 여부와 밀지를 정함</span></div></div></div>
+<div class="clockbox"><div class="st">시작 전</div><div class="clk num">03:00</div><div class="prog"><i></i></div>
+<div class="btns"><button class="go" data-b="go">시작</button><button data-b="end">종료</button><button class="small" data-b="m">−1분</button><button class="small" data-b="p">+1분</button></div>
+<div class="sm" style="color:#8fa3b8">T 키: 시작·정지</div></div></div></section><section class="slide dark"><div class="lt">3차시 · 1904 대한제국</div><div class="rt">기말고사 이후 심화 탐구</div><div class="sec" style="display:flex;flex:1"><div class="n">02</div><div><h2>2판 · 조건 카드</h2><div class="s">30분 · 4턴</div><div class="q">조건 하나만 바꿔 같은 네 턴을 다시 진행합니다.<br>무엇이 달라지는지 지표로 확인합니다.</div></div></div></section><section class="slide "><div class="lt">3차시 · 1904 대한제국</div><div class="rt">기말고사 이후 심화 탐구</div><div class="lead" style="margin-top:34px;color:var(--steel);font-weight:600">3단계 · 30분</div><h1 class="t" style="margin-top:6px">2판 — 조건 카드 적용</h1>
+<div class="tm" data-min="30"><div class="info"><div class="steps"><div><b>1</b><span>조건 카드 고르기 또는 무작위 뽑기</span></div><div><b>2</b><span>1판과 같은 4턴 진행</span></div><div><b>3</b><span>1판과 다른 선택을 했다면 이유를 메모</span></div></div><div class="sm">바뀐 조건이 결과를 바꿨는지, 우리의 선택이 바꿨는지 구분해야 합니다.</div></div>
+<div class="clockbox"><div class="st">시작 전</div><div class="clk num">30:00</div><div class="prog"><i></i></div>
+<div class="btns"><button class="go" data-b="go">시작</button><button data-b="end">종료</button><button class="small" data-b="m">−1분</button><button class="small" data-b="p">+1분</button></div>
+<div class="sm" style="color:#8fa3b8">T 키: 시작·정지</div></div></div></section><section class="slide dark"><div class="lt">3차시 · 1904 대한제국</div><div class="rt">기말고사 이후 심화 탐구</div><div class="sec" style="display:flex;flex:1"><div class="n">03</div><div><h2>비교 분석</h2><div class="s">25분</div><div class="q">두 판과 실제 역사를 나란히 놓고<br>중립이 성립하는 조건을 정리합니다.</div></div></div></section><section class="slide "><div class="lt">3차시 · 1904 대한제국</div><div class="rt">기말고사 이후 심화 탐구</div><h1 class="t">비교의 축 — 벨기에와 스위스</h1><div class="body"><div class="cols c3"><div class="box hi"><div class=k>실패</div><h3>대한제국</h3><ul><li>1904년 1월 국외중립 선언</li><li>2월 일본군 상륙, 2월 23일 한일의정서</li><li>1905년 을사늑약으로 외교권 박탈</li></ul></div>
+<div class="box hi"><div class=k>붕괴</div><h3>벨기에</h3><ul><li>1839년 런던조약으로 열강이 중립 보장</li><li>1914년 독일의 침공으로 무너짐</li><li>보장국 사이의 이해가 갈리자 붕괴</li></ul></div>
+<div class="box hi"><div class=k>유지</div><h3>스위스</h3><ul><li>1815년 빈회의에서 영세중립 인정</li><li>자체 방어력과 지리적 조건</li><li>열강 모두에게 중립이 이익</li></ul></div></div>
+<div class="box fill"><div class=k>조건표</div><p>강대국의 보장 · 자체 방어력 · 지정학적 위치 · 강대국 간 이해관계 — 네 조건으로 세 사례와 두 판을 표로 비교하세요.</p></div></div></section><section class="slide "><div class="lt">3차시 · 1904 대한제국</div><div class="rt">기말고사 이후 심화 탐구</div><div class="lead" style="margin-top:34px;color:var(--steel);font-weight:600">4단계 · 25분</div><h1 class="t" style="margin-top:6px">비교 분석</h1>
+<div class="tm" data-min="25"><div class="info"><div class="steps"><div><b>1</b><span>'AI 비교 분석'으로 두 판의 차이 확인</span></div><div><b>2</b><span>네 조건으로 조건표 완성</span></div><div><b>3</b><span>역할별 분석 질문에 답 쓰기</span></div><div><b>4</b><span>'공식 기록 내려받기'로 자료 저장</span></div></div></div>
+<div class="clockbox"><div class="st">시작 전</div><div class="clk num">25:00</div><div class="prog"><i></i></div>
+<div class="btns"><button class="go" data-b="go">시작</button><button data-b="end">종료</button><button class="small" data-b="m">−1분</button><button class="small" data-b="p">+1분</button></div>
+<div class="sm" style="color:#8fa3b8">T 키: 시작·정지</div></div></div></section><section class="slide "><div class="lt">3차시 · 1904 대한제국</div><div class="rt">기말고사 이후 심화 탐구</div><h1 class="t">보고서에 남길 것</h1><div class="body"><div class="cols c3"><div class="box "><h3>외부대신</h3><ul><li>턴별 결정과 그 이유</li><li>결과를 바꾼 조건은 무엇이었나</li><li>벨기에·스위스와의 비교</li></ul></div>
+<div class="box "><h3>대러 교섭 담당</h3><ul><li>러시아 공사의 말과 속내</li><li>러시아의 개입 의지가 결과에 준 영향</li><li>실제 러시아의 선택과 비교</li></ul></div>
+<div class="box "><h3>대일·대영미 교섭 담당</h3><ul><li>일본의 '독립 보증'이 뜻한 것</li><li>영일동맹과 영미의 무관심</li><li>실제 한일의정서 문구와 비교</li></ul></div></div>
+<div class="sm">고종(김수, 세특 기재 없음)의 재가와 밀지는 세 사람의 보고서에서 결정 과정의 변수로 다룹니다.</div>
+<div class="box fill"><div class=k>주의</div><p>게임 결과는 가상 실험입니다. 실제 역사 서술은 교과서·학습지·사료로 확인한 내용만 씁니다.</p></div></div></section></div>
+<div id="nav"><button id="prev">이전</button><span id="pos" class="num"></span><button id="next">다음</button><button id="fsb">전체 화면 (F)</button></div>
+<script>
+{
+const stage=document.getElementById('stage');const S=[...document.querySelectorAll('.slide')];let i=0;
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(-50%,-50%) scale(${k})`}
+addEventListener('resize',fit);fit();
+const pos=document.getElementById('pos');
+function show(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,k)=>s.classList.toggle('on',k===i));pos.textContent=`${i+1} / ${S.length}`;try{history.replaceState(null,'','#s'+(i+1))}catch(_){}}
+const h=parseInt((location.hash||'').replace('#s',''),10);show(isNaN(h)?0:h-1);
+addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('button')&&(e.key===' '||e.key==='Enter'))return;
+ if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(i+1)}
+ if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(i-1)}
+ if(e.key==='Home')show(0);if(e.key==='End')show(S.length-1);
+ if(e.key==='t'||e.key==='T'){const t=S[i].querySelector('.tm');if(t)t._toggle()}
+ if(e.key==='f'||e.key==='F')fs()});
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+function fs(){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(_){}}
+document.getElementById('fsb').onclick=fs;
+// 타이머
+const pad=n=>String(n).padStart(2,'0');
+const fmt=s=>{const neg=s<0;s=Math.abs(Math.ceil(s));return (neg?'+':'')+pad(Math.floor(s/60))+':'+pad(s%60)};
+document.querySelectorAll('.tm').forEach(tm=>{
+ const dur=Number(tm.dataset.min)*60;let left=dur,run=false,at=0;
+ const clk=tm.querySelector('.clk'),st=tm.querySelector('.st'),bar=tm.querySelector('.prog i'),go=tm.querySelector('[data-b=go]');
+ const cur=()=>run?left-(Date.now()-at)/1000:left;
+ function draw(){const l=cur();clk.textContent=fmt(l);clk.className='clk'+(l<0?' over':l<=60?' warn':'');bar.style.width=Math.min(100,Math.max(0,(1-l/dur)*100))+'%';
+  st.textContent=run?(l<0?'시간 초과 — 마무리해 주세요':'진행 중'):(l===dur?'시작 전':l<=0?'종료':'일시 정지');go.textContent=run?'정지':'시작'}
+ function toggle(){if(run){left=cur();run=false}else{at=Date.now();run=true}draw()}
+ tm._toggle=toggle;
+ go.onclick=toggle;
+ tm.querySelector('[data-b=end]').onclick=()=>{run=false;left=dur;draw()};
+ tm.querySelector('[data-b=m]').onclick=()=>{left=cur()-60;if(run)at=Date.now();draw()};
+ tm.querySelector('[data-b=p]').onclick=()=>{left=cur()+60;if(run)at=Date.now();draw()};
+ setInterval(()=>{if(run)draw()},200);draw();
+});
+}
+</script></body></html>

@@ -65,6 +65,11 @@ service cloud.firestore {
 - '이 키로 쓸 수 있는 모델 불러오기'를 누르면 키에 열린 모델이 목록에 뜹니다.
 - 고른 모델이 한도(429)·과부하(503)·없음(404)이면 서버가 다음 모델로 자동 전환합니다: 고른 모델 → `GEMINI_MODEL` → `gemini-flash-latest` → `gemini-2.5-flash` → `gemini-flash-lite-latest` → `gemini-2.5-flash-lite`. 무료 한도는 모델마다 따로라서, 여러 모델을 거치면 쓸 수 있는 횟수가 늘어납니다.
 
+## 배포 오류가 날 때
+
+- 저장소 맨 위에 `api`, `game`, `slides`, `index.html`이 바로 보여야 합니다. `ip-final-activity` 같은 폴더 안에 들어가 있으면 Vercel 설정의 **Root Directory**를 그 폴더로 지정하세요.
+- 배포 후 `주소/api/config`를 열었을 때 `{"firebase":...}`가 보이면 서버 함수가 정상입니다.
+
 ## 운영 메모
 
 - 진행 화면 한 대로도 모든 활동을 할 수 있습니다. 진행 상태는 진행 화면 브라우저에 저장되어 새로 고침해도 이어지고, 참여 코드도 그대로 유지됩니다.

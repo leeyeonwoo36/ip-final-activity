@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4차시 통일 외교 노선 토론</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: 수행평가 안내 자료처럼 단정하고 공식적인 발표
+IDEA: 회의 진행 안내판 — 진행 순서 막대, 조항표, 큰 타이머
+PICTURE: 각 단계의 큰 카운트다운과 진행 막대가 슬라이드의 주인공
+COLOUR and TYPE: #F2F2F3 바탕, #1D2D3D 남색, #3F6282 강철 청색, 숫자는 좁은 산세리프
+LAYOUT: 1920×1080 고정 캔버스를 화면에 맞춰 축소, 좌상단 차시 표시·우상단 협의체 표시
+*/
+:root{--bg:#f2f2f3;--ink:#1b2330;--sub:#5d6878;--rule:#cfd5de;--navy:#1d2d3d;--steel:#3f6282;--steel2:#5b7ea0;--pale:#e4e9ef;--warn:#c98b2b;--over:#b5483a}
+*{box-sizing:border-box;margin:0;min-width:0}
+html,body{height:100%;background:#0e141b;overflow:hidden}
+body{font-family:'IBM Plex Sans KR',system-ui,sans-serif;color:var(--ink);word-break:keep-all}
+.num{font-family:'Barlow Semi Condensed','IBM Plex Sans KR',sans-serif;font-variant-numeric:tabular-nums}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center}
+.slide{position:absolute;inset:0;background:var(--bg);padding:110px 136px 120px;display:none;flex-direction:column}
+.slide.on{display:flex;animation:fi .35s ease both}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+.slide.dark{background:var(--navy);color:#e9eef4}
+.lt,.rt{position:absolute;top:84px;font-size:26px;color:var(--steel);font-weight:500}
+.lt{left:136px}.rt{right:136px}
+.dark .lt,.dark .rt{color:#8fb0cf}
+h1.t{font-size:76px;line-height:1.1;letter-spacing:-1.5px;font-weight:700;margin:34px 0 0}
+.lead{font-size:32px;color:var(--sub);margin-top:16px;line-height:1.45}
+.body{flex:1;display:flex;flex-direction:column;justify-content:flex-start;margin-top:48px;gap:28px}
+.cols{display:grid;gap:28px}
+.c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:1fr 1fr 1fr}.c4{grid-template-columns:repeat(4,1fr)}.c5{grid-template-columns:repeat(5,1fr)}
+.box{border:1.5px solid var(--rule);padding:30px 32px;background:transparent}
+.box.hi{border-color:var(--steel)}
+.box.fill{background:var(--navy);border-color:var(--navy);color:#e9eef4}
+.box h3{font-size:34px;line-height:1.25;margin-bottom:14px;font-weight:700}
+.box.hi h3{color:var(--steel)}
+.box p,.box li{font-size:29px;line-height:1.5}
+.box .k{font-size:22px;color:var(--steel);font-weight:600;margin-bottom:6px}
+.box.fill .k{color:#9fc0de}
+.box ul{padding-left:30px}.box li+li{margin-top:6px}
+.sm{font-size:24px;color:var(--sub);line-height:1.5}
+.dark .sm{color:#aebccb}
+table.tb{width:100%;border-collapse:collapse;font-size:27px}
+table.tb th{text-align:left;font-size:22px;color:var(--steel);font-weight:600;padding:12px 14px;border-bottom:2px solid var(--steel)}
+table.tb td{padding:14px 14px;border-bottom:1px solid var(--rule);vertical-align:top;line-height:1.45}
+table.tb td.no{font-family:'Barlow Semi Condensed';font-size:34px;font-weight:700;color:var(--steel);width:70px}
+table.tb td.r{text-align:right;white-space:nowrap}
+.tag{display:inline-block;font-size:20px;border:1.5px solid var(--rule);padding:2px 10px;color:var(--sub);white-space:nowrap}
+.tag.c7{border-color:var(--over);color:var(--over)}
+/* cover */
+.cover{padding:0;flex-direction:row}
+.cover .l{flex:1.05;padding:110px 136px;display:flex;flex-direction:column}
+.cover .r{flex:1;background:var(--navy);color:#e9eef4;padding:110px 110px;display:flex;flex-direction:column;justify-content:space-between}
+.cover .big{font-size:150px;font-weight:700;letter-spacing:-4px;line-height:1.02;margin-top:150px}
+.cover .q{font-size:36px;color:var(--sub);margin-top:26px;line-height:1.45}
+.cover .meta{display:flex;gap:18px;margin-top:auto}
+.cover .meta div{border:1.5px solid var(--rule);padding:16px 22px;font-size:24px}
+.cover .meta b{display:block;font-size:20px;color:var(--steel);font-weight:600}
+.cover .r .n{font-family:'Barlow Semi Condensed';font-size:260px;line-height:.9;font-weight:700;color:#5b7ea0}
+.cover .r p{font-size:30px;line-height:1.5;color:#c9d5e1}
+/* section */
+.sec{flex-direction:row;align-items:center;gap:90px;padding-top:0}
+.sec .n{font-family:'Barlow Semi Condensed';font-size:300px;font-weight:700;color:var(--steel2);line-height:.85}
+.sec h2{font-size:92px;font-weight:700;letter-spacing:-1.5px}
+.sec .s{font-size:34px;color:#aebccb;margin-top:12px}
+.sec .q{font-size:36px;margin-top:40px;line-height:1.5;color:#e9eef4}
+/* timeline */
+.tl{display:flex;flex-direction:column;gap:12px}
+.tl .grp{display:flex;gap:6px}
+.tl .grp div{font-size:24px;font-weight:600;border-bottom:2.5px solid var(--steel);padding-bottom:8px}
+.tl .bar{display:flex;gap:6px;height:150px}
+.tl .seg{border:1.5px solid var(--rule);padding:16px 16px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.tl .seg b{font-size:25px;line-height:1.25}
+.tl .seg span{font-family:'Barlow Semi Condensed';font-size:30px;color:var(--steel)}
+.tl .seg.hi{background:var(--steel);border-color:var(--steel);color:#fff}
+.tl .seg.hi span{color:#dbe7f2}
+.tl .ticks{position:relative;height:34px}
+.tl .ticks i{position:absolute;font-style:normal;font-family:'Barlow Semi Condensed';font-size:24px;color:var(--sub);transform:translateX(-50%)}
+/* timer */
+.tm{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;flex:1;margin-top:44px}
+.tm .info{display:flex;flex-direction:column;gap:22px}
+.tm .clockbox{background:var(--navy);color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:40px;gap:26px}
+.tm .clk{font-family:'Barlow Semi Condensed';font-size:250px;font-weight:600;line-height:1;letter-spacing:2px}
+.tm .clk.warn{color:#f0c674}.tm .clk.over{color:#ff9d8a}
+.tm .st{font-size:28px;color:#aebccb;min-height:40px}
+.tm .prog{width:100%;height:16px;background:#2c4157}
+.tm .prog i{display:block;height:100%;width:0;background:#8fb0cf;transition:width .4s linear}
+.tm .btns{display:flex;gap:16px}
+.tm .btns button{font:600 30px 'IBM Plex Sans KR';padding:18px 38px;border:2px solid #4e6884;background:transparent;color:#fff;cursor:pointer;min-width:150px}
+.tm .btns button.go{background:#3f6282;border-color:#3f6282}
+.tm .btns button.small{min-width:0;padding:18px 22px;font-size:26px}
+.tm .btns button:focus-visible{outline:3px solid #f0c674;outline-offset:3px}
+.steps{display:flex;flex-direction:column;gap:0}
+.steps div{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:16px 0;border-top:1px solid var(--rule);font-size:28px;line-height:1.45}
+.steps div:first-child{border-top:0}
+.steps b{font-family:'Barlow Semi Condensed';font-size:34px;color:var(--steel)}
+.row{display:flex;gap:16px;align-items:center}
+.pill{display:inline-block;font-size:22px;padding:4px 14px;border:1.5px solid var(--steel);color:var(--steel);font-weight:600}
+.pill.free{border-color:var(--warn);color:var(--warn)}
+/* nav */
+#nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:8px;padding:10px;opacity:.15;transition:opacity .2s;z-index:3}
+#nav:hover,#nav:focus-within{opacity:1}
+#nav button{font:14px 'IBM Plex Sans KR';background:#1d2d3d;color:#fff;border:1px solid #3c5068;padding:8px 14px;cursor:pointer;min-height:40px}
+#nav span{color:#c9d5e1;font:14px 'Barlow Semi Condensed';align-self:center;min-width:64px;text-align:center}
+@media (prefers-reduced-motion:reduce){.slide.on{animation:none}.tm .prog i{transition:none}}
+</style></head><body>
+<div id="stage"><section class="slide cover"><div class="l"><div class="lt" style="position:static;font-size:26px">2026 · 2학년 국제 정치 · 기말고사 이후 심화 탐구</div>
+<div class="big">통일 한국<br>외교 노선</div><div class="q">통일 한국은 어떤 외교 노선을 택해야 하는가</div><div class="meta"><div><b>시간</b>50분</div><div><b>형식</b>3자 정책 토론</div><div><b>산출물</b>4강 수용성 표</div></div></div>
+<div class="r"><div style="font-size:26px;color:#8fb0cf;text-align:right">4차시 · 50분</div><div><div class="n">04</div><p>세 노선이 서로를 공격하는 토론입니다.<br>찬반 둘이 아니라 셋이 겨룹니다.</p></div></div></section><section class="slide "><div class="lt">4차시 · 정책 토론</div><div class="rt">기말고사 이후 심화 탐구</div><h1 class="t">세 노선</h1><div class="body"><div class="cols c3"><div class="box hi"><div class=k>노선 1</div><h3>중립화</h3><ul><li>영세중립을 선언하고 주변국의 보장을 받음</li><li>근거 방향: 오스트리아(1955년 영세중립)</li><li>약점: 보장국의 이해가 갈릴 때</li></ul></div>
+<div class="box hi"><div class=k>노선 2</div><h3>동맹 유지</h3><ul><li>통일 이후에도 한미동맹 유지</li><li>근거 방향: 억지력과 안정, 핀란드의 2023년 나토 가입</li><li>약점: 주변국의 반발과 안보 딜레마</li></ul></div>
+<div class="box hi"><div class=k>노선 3</div><h3>다자 안보</h3><ul><li>동북아 다자 안보 협력체를 만들어 공동 안보 추구</li><li>근거 방향: 유럽안보협력기구, 6자 회담 경험</li><li>약점: 강제력과 합의의 어려움</li></ul></div></div>
+<div class="box fill"><div class=k>사회자 · 김수 (세특 기재 없음)</div><p>입론 순서와 시간 관리, 교차 질의 뒤 세 노선에 공통 질문, 4강 수용성 표 정리와 최종 판정 요약.</p></div></div></section><section class="slide "><div class="lt">4차시 · 정책 토론</div><div class="rt">기말고사 이후 심화 탐구</div><h1 class="t">토론 규칙</h1><div class="body"><div class="cols c2"><div class="box hi"><h3>말하는 방식</h3><ul><li>주장마다 근거 하나 이상 — 사례, 조약, 통계</li><li>상대 주장을 요약한 뒤 반박</li><li>교차 질의에서는 질문자가 시간을 관리</li></ul></div>
+<div class="box "><h3>판단 기준 — 사회자가 먼저 합의를 이끈다</h3><ul><li>주변국이 받아들일 수 있는가</li><li>한반도의 안전을 보장하는가</li><li>지속 가능한가(국내 지지, 비용)</li></ul></div></div>
+<div class="box fill"><div class=k>원칙</div><p>맡은 노선이 자기 생각과 달라도 끝까지 그 노선의 논리로 방어합니다. 개인 의견은 마지막 성찰에 씁니다.</p></div></div></section><section class="slide "><div class="lt">4차시 · 정책 토론</div><div class="rt">기말고사 이후 심화 탐구</div><h1 class="t">4차시 진행 순서 (50분)</h1><div class="body"><div class="tl"><div class="grp"><div style="flex:15">입론</div><div style="flex:15">공방</div><div style="flex:20">분석·정리</div></div><div class="bar"><div class="seg hi" style="flex:15"><b>입론 3명</b><span>15분</span></div><div class="seg hi" style="flex:15"><b>교차 질의</b><span>15분</span></div><div class="seg " style="flex:12"><b>4강 수용성 표</b><span>12분</span></div><div class="seg " style="flex:8"><b>최종 발언</b><span>8분</span></div></div><div class="ticks"><i style="left:0.00%">0</i><i style="left:30.00%">15</i><i style="left:60.00%">30</i><i style="left:84.00%">42</i><i style="left:100.00%">50</i></div></div><div class="cols c3" style="margin-top:20px"><div class="box hi"><h3>입론 5분씩</h3><p>노선의 내용, 근거, 예상되는 반론에 대한 답</p></div>
+<div class="box "><h3>교차 질의 6번</h3><p>각자 다른 두 사람에게 한 번씩, 한 번에 2분 30초</p></div>
+<div class="box "><h3>최종 발언 2분씩</h3><p>입장이 바뀐 점, 또는 바뀌지 않은 이유</p></div></div></div></section><section class="slide "><div class="lt">4차시 · 정책 토론</div><div class="rt">기말고사 이후 심화 탐구</div><div class="lead" style="margin-top:34px;color:var(--steel);font-weight:600">1단계 · 5분 × 3</div><h1 class="t" style="margin-top:6px">입론</h1>
+<div class="tm" data-min="5"><div class="info"><div class="steps"><div><b>1</b><span>중립화 노선 입론</span></div><div><b>2</b><span>동맹 유지 노선 입론</span></div><div><b>3</b><span>다자 안보 노선 입론</span></div></div><div class="sm">한 사람이 끝나면 '종료'로 되돌린 뒤 다음 사람을 시작하세요.</div></div>
+<div class="clockbox"><div class="st">시작 전</div><div class="clk num">05:00</div><div class="prog"><i></i></div>
+<div class="btns"><button class="go" data-b="go">시작</button><button data-b="end">종료</button><button class="small" data-b="m">−1분</button><button class="small" data-b="p">+1분</button></div>
+<div class="sm" style="color:#8fa3b8">T 키: 시작·정지</div></div></div></section><section class="slide "><div class="lt">4차시 · 정책 토론</div><div class="rt">기말고사 이후 심화 탐구</div><div class="lead" style="margin-top:34px;color:var(--steel);font-weight:600">2단계 · 15분</div><h1 class="t" style="margin-top:6px">교차 질의</h1>
+<div class="tm" data-min="15"><div class="info"><div class="steps"><div><b>1</b><span>중립화 → 동맹 유지, 다자 안보</span></div><div><b>2</b><span>동맹 유지 → 중립화, 다자 안보</span></div><div><b>3</b><span>다자 안보 → 중립화, 동맹 유지</span></div><div><b>4</b><span>사회자 공통 질문 — 세 노선이 30초씩 답</span></div></div><div class="sm">질의 한 번에 2분. 사회자가 시간을 알립니다.</div></div>
+<div class="clockbox"><div class="st">시작 전</div><div class="clk num">15:00</div><div class="prog"><i></i></div>
+<div class="btns"><button class="go" data-b="go">시작</button><button data-b="end">종료</button><button class="small" data-b="m">−1분</button><button class="small" data-b="p">+1분</button></div>
+<div class="sm" style="color:#8fa3b8">T 키: 시작·정지</div></div></div></section><section class="slide "><div class="lt">4차시 · 정책 토론</div><div class="rt">기말고사 이후 심화 탐구</div><h1 class="t">4강 수용성 표</h1><div class="body"><table class="tb"><tr><th style=width:200px>국가</th><th>중립화</th><th>동맹 유지</th><th>다자 안보</th></tr><tr><td>미국</td><td></td><td></td><td></td></tr><tr><td>중국</td><td></td><td></td><td></td></tr><tr><td>일본</td><td></td><td></td><td></td></tr><tr><td>러시아</td><td></td><td></td><td></td></tr></table><div class="sm">칸마다 수용 / 조건부 / 거부 중 하나와 그 이유 — 그 나라가 얻는 것과 잃는 것 — 를 적습니다.</div></div></section><section class="slide "><div class="lt">4차시 · 정책 토론</div><div class="rt">기말고사 이후 심화 탐구</div><div class="lead" style="margin-top:34px;color:var(--steel);font-weight:600">3단계 · 12분</div><h1 class="t" style="margin-top:6px">4강 수용성 표 작성</h1>
+<div class="tm" data-min="12"><div class="info"><div class="steps"><div><b>1</b><span>미국·중국·일본·러시아 × 세 노선, 12칸</span></div><div><b>2</b><span>칸마다 수용 / 조건부 / 거부와 이유</span></div><div><b>3</b><span>사회자가 표를 정리하고 가장 실현 가능한 노선 판단을 묻기</span></div></div></div>
+<div class="clockbox"><div class="st">시작 전</div><div class="clk num">12:00</div><div class="prog"><i></i></div>
+<div class="btns"><button class="go" data-b="go">시작</button><button data-b="end">종료</button><button class="small" data-b="m">−1분</button><button class="small" data-b="p">+1분</button></div>
+<div class="sm" style="color:#8fa3b8">T 키: 시작·정지</div></div></div></section><section class="slide "><div class="lt">4차시 · 정책 토론</div><div class="rt">기말고사 이후 심화 탐구</div><div class="lead" style="margin-top:34px;color:var(--steel);font-weight:600">4단계 · 8분</div><h1 class="t" style="margin-top:6px">최종 발언과 성찰</h1>
+<div class="tm" data-min="8"><div class="info"><div class="steps"><div><b>1</b><span>최종 발언 2분씩, 사회자 판정 요약</span></div><div><b>2</b><span>입장 변화 기록 — 바뀐 점, 바뀌지 않은 이유</span></div><div><b>3</b><span>맡은 노선과 실제 생각이 다르다면 그 차이</span></div></div></div>
+<div class="clockbox"><div class="st">시작 전</div><div class="clk num">08:00</div><div class="prog"><i></i></div>
+<div class="btns"><button class="go" data-b="go">시작</button><button data-b="end">종료</button><button class="small" data-b="m">−1분</button><button class="small" data-b="p">+1분</button></div>
+<div class="sm" style="color:#8fa3b8">T 키: 시작·정지</div></div></div></section><section class="slide "><div class="lt">4차시 · 정책 토론</div><div class="rt">기말고사 이후 심화 탐구</div><h1 class="t">보고서에 남길 것</h1><div class="body"><div class="cols c3"><div class="box "><h3>중립화 노선</h3><ul><li>오스트리아·핀란드 사례 검증</li><li>4강 이해관계로 본 실현 가능성</li><li>중립이 성립하는 조건과의 연결</li></ul></div>
+<div class="box "><h3>동맹 유지 노선</h3><ul><li>억지력과 안정의 근거</li><li>중국·러시아의 반응 분석</li><li>안보 딜레마에 대한 답</li></ul></div>
+<div class="box "><h3>다자 안보 노선</h3><ul><li>유럽안보협력기구의 경험</li><li>6자 회담의 성과와 한계</li><li>강제력 문제에 대한 답</li></ul></div></div>
+<div class="box fill"><div class=k>구성</div><p>입론 → 받은 질의와 답 → 4강 수용성 표 → 최종 입장과 변화 순서로 씁니다.</p></div></div></section></div>
+<div id="nav"><button id="prev">이전</button><span id="pos" class="num"></span><button id="next">다음</button><button id="fsb">전체 화면 (F)</button></div>
+<script>
+{
+const stage=document.getElementById('stage');const S=[...document.querySelectorAll('.slide')];let i=0;
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(-50%,-50%) scale(${k})`}
+addEventListener('resize',fit);fit();
+const pos=document.getElementById('pos');
+function show(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,k)=>s.classList.toggle('on',k===i));pos.textContent=`${i+1} / ${S.length}`;try{history.replaceState(null,'','#s'+(i+1))}catch(_){}}
+const h=parseInt((location.hash||'').replace('#s',''),10);show(isNaN(h)?0:h-1);
+addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('button')&&(e.key===' '||e.key==='Enter'))return;
+ if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(i+1)}
+ if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(i-1)}
+ if(e.key==='Home')show(0);if(e.key==='End')show(S.length-1);
+ if(e.key==='t'||e.key==='T'){const t=S[i].querySelector('.tm');if(t)t._toggle()}
+ if(e.key==='f'||e.key==='F')fs()});
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+function fs(){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(_){}}
+document.getElementById('fsb').onclick=fs;
+// 타이머
+const pad=n=>String(n).padStart(2,'0');
+const fmt=s=>{const neg=s<0;s=Math.abs(Math.ceil(s));return (neg?'+':'')+pad(Math.floor(s/60))+':'+pad(s%60)};
+document.querySelectorAll('.tm').forEach(tm=>{
+ const dur=Number(tm.dataset.min)*60;let left=dur,run=false,at=0;
+ const clk=tm.querySelector('.clk'),st=tm.querySelector('.st'),bar=tm.querySelector('.prog i'),go=tm.querySelector('[data-b=go]');
+ const cur=()=>run?left-(Date.now()-at)/1000:left;
+ function draw(){const l=cur();clk.textContent=fmt(l);clk.className='clk'+(l<0?' over':l<=60?' warn':'');bar.style.width=Math.min(100,Math.max(0,(1-l/dur)*100))+'%';
+  st.textContent=run?(l<0?'시간 초과 — 마무리해 주세요':'진행 중'):(l===dur?'시작 전':l<=0?'종료':'일시 정지');go.textContent=run?'정지':'시작'}
+ function toggle(){if(run){left=cur();run=false}else{at=Date.now();run=true}draw()}
+ tm._toggle=toggle;
+ go.onclick=toggle;
+ tm.querySelector('[data-b=end]').onclick=()=>{run=false;left=dur;draw()};
+ tm.querySelector('[data-b=m]').onclick=()=>{left=cur()-60;if(run)at=Date.now();draw()};
+ tm.querySelector('[data-b=p]').onclick=()=>{left=cur()+60;if(run)at=Date.now();draw()};
+ setInterval(()=>{if(run)draw()},200);draw();
+});
+}
+</script></body></html>

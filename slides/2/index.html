@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2차시 면책특권 판정</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: 수행평가 안내 자료처럼 단정하고 공식적인 발표
+IDEA: 회의 진행 안내판 — 진행 순서 막대, 조항표, 큰 타이머
+PICTURE: 각 단계의 큰 카운트다운과 진행 막대가 슬라이드의 주인공
+COLOUR and TYPE: #F2F2F3 바탕, #1D2D3D 남색, #3F6282 강철 청색, 숫자는 좁은 산세리프
+LAYOUT: 1920×1080 고정 캔버스를 화면에 맞춰 축소, 좌상단 차시 표시·우상단 협의체 표시
+*/
+:root{--bg:#f2f2f3;--ink:#1b2330;--sub:#5d6878;--rule:#cfd5de;--navy:#1d2d3d;--steel:#3f6282;--steel2:#5b7ea0;--pale:#e4e9ef;--warn:#c98b2b;--over:#b5483a}
+*{box-sizing:border-box;margin:0;min-width:0}
+html,body{height:100%;background:#0e141b;overflow:hidden}
+body{font-family:'IBM Plex Sans KR',system-ui,sans-serif;color:var(--ink);word-break:keep-all}
+.num{font-family:'Barlow Semi Condensed','IBM Plex Sans KR',sans-serif;font-variant-numeric:tabular-nums}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center}
+.slide{position:absolute;inset:0;background:var(--bg);padding:110px 136px 120px;display:none;flex-direction:column}
+.slide.on{display:flex;animation:fi .35s ease both}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+.slide.dark{background:var(--navy);color:#e9eef4}
+.lt,.rt{position:absolute;top:84px;font-size:26px;color:var(--steel);font-weight:500}
+.lt{left:136px}.rt{right:136px}
+.dark .lt,.dark .rt{color:#8fb0cf}
+h1.t{font-size:76px;line-height:1.1;letter-spacing:-1.5px;font-weight:700;margin:34px 0 0}
+.lead{font-size:32px;color:var(--sub);margin-top:16px;line-height:1.45}
+.body{flex:1;display:flex;flex-direction:column;justify-content:flex-start;margin-top:48px;gap:28px}
+.cols{display:grid;gap:28px}
+.c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:1fr 1fr 1fr}.c4{grid-template-columns:repeat(4,1fr)}.c5{grid-template-columns:repeat(5,1fr)}
+.box{border:1.5px solid var(--rule);padding:30px 32px;background:transparent}
+.box.hi{border-color:var(--steel)}
+.box.fill{background:var(--navy);border-color:var(--navy);color:#e9eef4}
+.box h3{font-size:34px;line-height:1.25;margin-bottom:14px;font-weight:700}
+.box.hi h3{color:var(--steel)}
+.box p,.box li{font-size:29px;line-height:1.5}
+.box .k{font-size:22px;color:var(--steel);font-weight:600;margin-bottom:6px}
+.box.fill .k{color:#9fc0de}
+.box ul{padding-left:30px}.box li+li{margin-top:6px}
+.sm{font-size:24px;color:var(--sub);line-height:1.5}
+.dark .sm{color:#aebccb}
+table.tb{width:100%;border-collapse:collapse;font-size:27px}
+table.tb th{text-align:left;font-size:22px;color:var(--steel);font-weight:600;padding:12px 14px;border-bottom:2px solid var(--steel)}
+table.tb td{padding:14px 14px;border-bottom:1px solid var(--rule);vertical-align:top;line-height:1.45}
+table.tb td.no{font-family:'Barlow Semi Condensed';font-size:34px;font-weight:700;color:var(--steel);width:70px}
+table.tb td.r{text-align:right;white-space:nowrap}
+.tag{display:inline-block;font-size:20px;border:1.5px solid var(--rule);padding:2px 10px;color:var(--sub);white-space:nowrap}
+.tag.c7{border-color:var(--over);color:var(--over)}
+/* cover */
+.cover{padding:0;flex-direction:row}
+.cover .l{flex:1.05;padding:110px 136px;display:flex;flex-direction:column}
+.cover .r{flex:1;background:var(--navy);color:#e9eef4;padding:110px 110px;display:flex;flex-direction:column;justify-content:space-between}
+.cover .big{font-size:150px;font-weight:700;letter-spacing:-4px;line-height:1.02;margin-top:150px}
+.cover .q{font-size:36px;color:var(--sub);margin-top:26px;line-height:1.45}
+.cover .meta{display:flex;gap:18px;margin-top:auto}
+.cover .meta div{border:1.5px solid var(--rule);padding:16px 22px;font-size:24px}
+.cover .meta b{display:block;font-size:20px;color:var(--steel);font-weight:600}
+.cover .r .n{font-family:'Barlow Semi Condensed';font-size:260px;line-height:.9;font-weight:700;color:#5b7ea0}
+.cover .r p{font-size:30px;line-height:1.5;color:#c9d5e1}
+/* section */
+.sec{flex-direction:row;align-items:center;gap:90px;padding-top:0}
+.sec .n{font-family:'Barlow Semi Condensed';font-size:300px;font-weight:700;color:var(--steel2);line-height:.85}
+.sec h2{font-size:92px;font-weight:700;letter-spacing:-1.5px}
+.sec .s{font-size:34px;color:#aebccb;margin-top:12px}
+.sec .q{font-size:36px;margin-top:40px;line-height:1.5;color:#e9eef4}
+/* timeline */
+.tl{display:flex;flex-direction:column;gap:12px}
+.tl .grp{display:flex;gap:6px}
+.tl .grp div{font-size:24px;font-weight:600;border-bottom:2.5px solid var(--steel);padding-bottom:8px}
+.tl .bar{display:flex;gap:6px;height:150px}
+.tl .seg{border:1.5px solid var(--rule);padding:16px 16px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.tl .seg b{font-size:25px;line-height:1.25}
+.tl .seg span{font-family:'Barlow Semi Condensed';font-size:30px;color:var(--steel)}
+.tl .seg.hi{background:var(--steel);border-color:var(--steel);color:#fff}
+.tl .seg.hi span{color:#dbe7f2}
+.tl .ticks{position:relative;height:34px}
+.tl .ticks i{position:absolute;font-style:normal;font-family:'Barlow Semi Condensed';font-size:24px;color:var(--sub);transform:translateX(-50%)}
+/* timer */
+.tm{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;flex:1;margin-top:44px}
+.tm .info{display:flex;flex-direction:column;gap:22px}
+.tm .clockbox{background:var(--navy);color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:40px;gap:26px}
+.tm .clk{font-family:'Barlow Semi Condensed';font-size:250px;font-weight:600;line-height:1;letter-spacing:2px}
+.tm .clk.warn{color:#f0c674}.tm .clk.over{color:#ff9d8a}
+.tm .st{font-size:28px;color:#aebccb;min-height:40px}
+.tm .prog{width:100%;height:16px;background:#2c4157}
+.tm .prog i{display:block;height:100%;width:0;background:#8fb0cf;transition:width .4s linear}
+.tm .btns{display:flex;gap:16px}
+.tm .btns button{font:600 30px 'IBM Plex Sans KR';padding:18px 38px;border:2px solid #4e6884;background:transparent;color:#fff;cursor:pointer;min-width:150px}
+.tm .btns button.go{background:#3f6282;border-color:#3f6282}
+.tm .btns button.small{min-width:0;padding:18px 22px;font-size:26px}
+.tm .btns button:focus-visible{outline:3px solid #f0c674;outline-offset:3px}
+.steps{display:flex;flex-direction:column;gap:0}
+.steps div{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:16px 0;border-top:1px solid var(--rule);font-size:28px;line-height:1.45}
+.steps div:first-child{border-top:0}
+.steps b{font-family:'Barlow Semi Condensed';font-size:34px;color:var(--steel)}
+.row{display:flex;gap:16px;align-items:center}
+.pill{display:inline-block;font-size:22px;padding:4px 14px;border:1.5px solid var(--steel);color:var(--steel);font-weight:600}
+.pill.free{border-color:var(--warn);color:var(--warn)}
+/* nav */
+#nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:8px;padding:10px;opacity:.15;transition:opacity .2s;z-index:3}
+#nav:hover,#nav:focus-within{opacity:1}
+#nav button{font:14px 'IBM Plex Sans KR';background:#1d2d3d;color:#fff;border:1px solid #3c5068;padding:8px 14px;cursor:pointer;min-height:40px}
+#nav span{color:#c9d5e1;font:14px 'Barlow Semi Condensed';align-self:center;min-width:64px;text-align:center}
+@media (prefers-reduced-motion:reduce){.slide.on{animation:none}.tm .prog i{transition:none}}
+</style></head><body>
+<div id="stage"><section class="slide cover"><div class="l"><div class="lt" style="position:static;font-size:26px">2026 · 2학년 국제 정치 · 기말고사 이후 심화 탐구</div>
+<div class="big">면책<br>특권</div><div class="q">면책특권은 정의와 충돌할 때도 지켜져야 하는가</div><div class="meta"><div><b>시간</b>50분</div><div><b>형식</b>조문 적용 · 사례 판정</div><div><b>자료</b>외교관계에 관한 비엔나협약</div></div></div>
+<div class="r"><div style="font-size:26px;color:#8fb0cf;text-align:right">2차시 · 50분</div><div><div class="n">02</div><p>실제 국내 사건 세 개에 협약 조문을 직접 적용해<br>판정문을 씁니다.</p></div></div></section><section class="slide "><div class="lt">2차시 · 조문 판정</div><div class="rt">기말고사 이후 심화 탐구</div><h1 class="t">오늘 한눈에 보기</h1><div class=lead>재판장이 세 사례를 모두 진행하고, 나머지 세 사람은 사례마다 역할을 바꿉니다.</div><div class="body"><div class="cols c4"><div class="box fill"><div class=k>역할 1</div><h3>재판장</h3><p>개정·시간 관리, 양측에 질문, 판정 확정 또는 이견 표시. 세 사례 모두 진행.</p><p class="sm" style="margin-top:10px">김수 · 세특 기재 없음</p></div>
+<div class="box hi"><div class=k>역할 2</div><h3>판정관</h3><p>조문을 근거로 판정문을 쓴다. 사례마다 한 사람.</p></div>
+<div class="box hi"><div class=k>역할 3</div><h3>파견국 측</h3><p>외교관을 보낸 나라 입장에서 면제를 주장한다.</p></div>
+<div class="box hi"><div class=k>역할 4</div><h3>접수국 측</h3><p>외교관을 받은 나라(한국) 입장에서 처벌·추방을 주장한다.</p></div></div>
+<table class="tb"><tr><th>사례</th><th>판정관</th><th>파견국 측</th><th>접수국 측</th></tr><tr><td class=no>①</td><td>1번</td><td>2번</td><td>3번</td></tr><tr><td class=no>②</td><td>2번</td><td>3번</td><td>1번</td></tr><tr><td class=no>③</td><td>3번</td><td>1번</td><td>2번</td></tr></table></div></section><section class="slide "><div class="lt">2차시 · 조문 판정</div><div class="rt">기말고사 이후 심화 탐구</div><h1 class="t">판정에 쓸 조문</h1><div class="body"><table class="tb"><tr><th style=width:260px>조문</th><th>내용</th></tr><tr><td>제9조</td><td>접수국은 언제든 이유를 설명하지 않고 외교관을 '불만한 인물(기피 인물)'로 통고할 수 있음</td></tr><tr><td>제22조</td><td>공관지역은 불가침 — 공관장 동의 없이 접수국 관헌이 들어갈 수 없음</td></tr><tr><td>제29조</td><td>외교관의 신체는 불가침 — 어떤 형태의 체포·구금도 당하지 않음</td></tr><tr><td>제31조</td><td>외교관은 접수국의 형사재판 관할권으로부터 면제됨</td></tr><tr><td>제32조</td><td>면제는 파견국이 포기할 수 있으며, 포기는 언제나 명시적이어야 함</td></tr><tr><td>제37조</td><td>외교관의 세대를 구성하는 가족도 접수국 국민이 아니면 같은 특권과 면제를 누림</td></tr><tr><td>제41조</td><td>특권을 누리는 사람도 접수국의 법령을 존중할 의무가 있음</td></tr><tr><td>영사협약 제43조</td><td>영사관원은 영사 직무를 수행하며 한 행위에 대해서만 관할권이 면제됨</td></tr></table></div></section><section class="slide "><div class="lt">2차시 · 조문 판정</div><div class="rt">기말고사 이후 심화 탐구</div><h1 class="t">2021년 주한 벨기에 대사 배우자 사건</h1><div class="body"><div class="cols c2"><div class="box hi"><div class=k>사례 ①</div><h3>사실관계</h3><ul><li>2021년 4월, 대사 배우자가 서울의 옷가게 직원을 폭행</li><li>5월, 대사관이 경찰 질의에 면책특권을 유지하겠다는 뜻을 전함</li><li>이후 여론이 악화되자 벨기에 정부가 면책 포기를 밝히고 대사를 본국으로 불러들임</li><li>피해자가 처벌을 원하지 않아 사건은 종결</li></ul></div><div class="box fill"><h3>쟁점</h3><ul><li>가족의 면제(제37조)</li><li>면제를 포기하는 주체와 시점(제32조)</li><li>포기가 늦어진 것은 정의에 어긋나는가</li></ul></div></div>
+<div class="sm">사실관계는 출발점입니다. 판정 전에 보도와 교수학습지원자료집 해설로 한 번 더 확인하세요.</div></div></section><section class="slide "><div class="lt">2차시 · 조문 판정</div><div class="rt">기말고사 이후 심화 탐구</div><h1 class="t">1995년 주한 미국 외교관 아들 사건</h1><div class="body"><div class="cols c2"><div class="box hi"><div class=k>사례 ②</div><h3>사실관계</h3><ul><li>외교관의 성인 아들이 서울에서 차량 2대를 들이받음</li><li>저지하려던 행인을 매단 채 달려 중상을 입힘</li><li>미국은 면제를 포기하지 않았지만 검찰은 기소함</li><li>근거: 성인으로 독립한 자녀는 '세대를 구성하는 가족'으로 보지 않음</li></ul></div><div class="box fill"><h3>쟁점</h3><ul><li>'세대를 구성하는 가족'의 범위(제37조)</li><li>협약에 가족의 정의가 없을 때 누가 정하는가</li></ul></div></div>
+<div class="sm">사실관계는 출발점입니다. 판정 전에 보도와 교수학습지원자료집 해설로 한 번 더 확인하세요.</div></div></section><section class="slide "><div class="lt">2차시 · 조문 판정</div><div class="rt">기말고사 이후 심화 탐구</div><h1 class="t">2021년 광주 주재 중국 영사 음주운전 사건</h1><div class="body"><div class="cols c2"><div class="box hi"><div class=k>사례 ③</div><h3>사실관계</h3><ul><li>영사가 면허 취소 수준의 음주 상태로 약 50분 운전</li><li>'공무 중'이었다며 면책을 주장</li><li>경찰은 공무상 행위로 보기 어렵다고 판단해 검찰에 송치</li></ul></div><div class="box fill"><h3>쟁점</h3><ul><li>외교관과 영사의 면제 범위 차이(영사협약 제43조)</li><li>'공무'의 경계는 어디인가</li></ul></div></div>
+<div class="sm">사실관계는 출발점입니다. 판정 전에 보도와 교수학습지원자료집 해설로 한 번 더 확인하세요.</div></div></section><section class="slide "><div class="lt">2차시 · 조문 판정</div><div class="rt">기말고사 이후 심화 탐구</div><h1 class="t">2차시 진행 순서 (50분)</h1><div class="body"><div class="tl"><div class="grp"><div style="flex:10">조문</div><div style="flex:30">사례 판정</div><div style="flex:10">토의</div></div><div class="bar"><div class="seg " style="flex:10"><b>조문 확인</b><span>10분</span></div><div class="seg hi" style="flex:10"><b>사례 ①</b><span>10분</span></div><div class="seg hi" style="flex:10"><b>사례 ②</b><span>10분</span></div><div class="seg hi" style="flex:10"><b>사례 ③</b><span>10분</span></div><div class="seg " style="flex:10"><b>정리 토의</b><span>10분</span></div></div><div class="ticks"><i style="left:0.00%">0</i><i style="left:20.00%">10</i><i style="left:40.00%">20</i><i style="left:60.00%">30</i><i style="left:80.00%">40</i><i style="left:100.00%">50</i></div></div><div class="cols c3" style="margin-top:20px"><div class="box hi"><h3>사례 하나 10분</h3><p>파견국 측 3분 → 접수국 측 3분 → 재판장 질문 1분 → 판정 3분</p></div>
+<div class="box "><h3>판정문 네 칸</h3><p>사실관계 → 적용 조문 → 판정과 근거 → 남는 문제</p></div>
+<div class="box "><h3>조문 번호로 말하기</h3><p>주장할 때 반드시 조문 번호를 붙입니다.</p></div></div></div></section><section class="slide "><div class="lt">2차시 · 조문 판정</div><div class="rt">기말고사 이후 심화 탐구</div><div class="lead" style="margin-top:34px;color:var(--steel);font-weight:600">1단계 · 10분</div><h1 class="t" style="margin-top:6px">조문 확인</h1>
+<div class="tm" data-min="10"><div class="info"><div class="steps"><div><b>1</b><span>재판장 개정 선언, 조문 8개를 함께 읽기</span></div><div><b>2</b><span>용어 정리 — 공관장, 외교직원, 행정·기능직원, 영사관원</span></div><div><b>3</b><span>협약 전문에서 특권의 목적 찾기</span></div></div><div class="sm">전문: 특권과 면제의 목적은 개인의 이익이 아니라 공관 직무의 효율적 수행 보장</div></div>
+<div class="clockbox"><div class="st">시작 전</div><div class="clk num">10:00</div><div class="prog"><i></i></div>
+<div class="btns"><button class="go" data-b="go">시작</button><button data-b="end">종료</button><button class="small" data-b="m">−1분</button><button class="small" data-b="p">+1분</button></div>
+<div class="sm" style="color:#8fa3b8">T 키: 시작·정지</div></div></div></section><section class="slide dark"><div class="lt">2차시 · 조문 판정</div><div class="rt">기말고사 이후 심화 탐구</div><div class="sec" style="display:flex;flex:1"><div class="n">02</div><div><h2>사례 판정</h2><div class="s">30분 · 사례마다 10분</div><div class="q">파견국 측과 접수국 측이 조문으로 다투고,<br>판정관이 조문으로 판정합니다.</div></div></div></section><section class="slide "><div class="lt">2차시 · 조문 판정</div><div class="rt">기말고사 이후 심화 탐구</div><div class="lead" style="margin-top:34px;color:var(--steel);font-weight:600">2단계 · 10분</div><h1 class="t" style="margin-top:6px">사례 ① 판정</h1>
+<div class="tm" data-min="10"><div class="info"><div class="steps"><div><b>3분</b><span>파견국 측 — 면제 주장</span></div><div><b>3분</b><span>접수국 측 — 처벌·추방 주장</span></div><div><b>1분</b><span>재판장 — 양측에 질문 하나씩</span></div><div><b>3분</b><span>판정관 — 판정문 작성·낭독, 재판장이 확정 또는 이견</span></div></div><div class="sm">2021년 주한 벨기에 대사 배우자 사건</div></div>
+<div class="clockbox"><div class="st">시작 전</div><div class="clk num">10:00</div><div class="prog"><i></i></div>
+<div class="btns"><button class="go" data-b="go">시작</button><button data-b="end">종료</button><button class="small" data-b="m">−1분</button><button class="small" data-b="p">+1분</button></div>
+<div class="sm" style="color:#8fa3b8">T 키: 시작·정지</div></div></div></section><section class="slide "><div class="lt">2차시 · 조문 판정</div><div class="rt">기말고사 이후 심화 탐구</div><div class="lead" style="margin-top:34px;color:var(--steel);font-weight:600">3단계 · 10분</div><h1 class="t" style="margin-top:6px">사례 ② 판정</h1>
+<div class="tm" data-min="10"><div class="info"><div class="steps"><div><b>3분</b><span>파견국 측 — 면제 주장</span></div><div><b>3분</b><span>접수국 측 — 처벌·추방 주장</span></div><div><b>1분</b><span>재판장 — 양측에 질문 하나씩</span></div><div><b>3분</b><span>판정관 — 판정문 작성·낭독, 재판장이 확정 또는 이견</span></div></div><div class="sm">1995년 주한 미국 외교관 아들 사건</div></div>
+<div class="clockbox"><div class="st">시작 전</div><div class="clk num">10:00</div><div class="prog"><i></i></div>
+<div class="btns"><button class="go" data-b="go">시작</button><button data-b="end">종료</button><button class="small" data-b="m">−1분</button><button class="small" data-b="p">+1분</button></div>
+<div class="sm" style="color:#8fa3b8">T 키: 시작·정지</div></div></div></section><section class="slide "><div class="lt">2차시 · 조문 판정</div><div class="rt">기말고사 이후 심화 탐구</div><div class="lead" style="margin-top:34px;color:var(--steel);font-weight:600">4단계 · 10분</div><h1 class="t" style="margin-top:6px">사례 ③ 판정</h1>
+<div class="tm" data-min="10"><div class="info"><div class="steps"><div><b>3분</b><span>파견국 측 — 면제 주장</span></div><div><b>3분</b><span>접수국 측 — 처벌·추방 주장</span></div><div><b>1분</b><span>재판장 — 양측에 질문 하나씩</span></div><div><b>3분</b><span>판정관 — 판정문 작성·낭독, 재판장이 확정 또는 이견</span></div></div><div class="sm">2021년 광주 주재 중국 영사 음주운전 사건</div></div>
+<div class="clockbox"><div class="st">시작 전</div><div class="clk num">10:00</div><div class="prog"><i></i></div>
+<div class="btns"><button class="go" data-b="go">시작</button><button data-b="end">종료</button><button class="small" data-b="m">−1분</button><button class="small" data-b="p">+1분</button></div>
+<div class="sm" style="color:#8fa3b8">T 키: 시작·정지</div></div></div></section><section class="slide "><div class="lt">2차시 · 조문 판정</div><div class="rt">기말고사 이후 심화 탐구</div><h1 class="t">판정문 양식</h1><div class="body"><table class="tb"><tr><th style=width:70px>칸</th><th>쓸 내용</th></tr><tr><td class=no>1</td><td>사실관계 — 누가, 언제, 무엇을 했는가</td></tr><tr><td class=no>2</td><td>적용 조문 — 조문 번호와 해당 문구</td></tr><tr><td class=no>3</td><td>판정과 근거 — 면제 인정 여부와 그 이유</td></tr><tr><td class=no>4</td><td>남는 문제 — 이 판정으로도 해결되지 않는 것</td></tr></table><div class="box fill"><div class=k>비교</div><p>세 판정문을 나란히 놓고, 사건의 무게와 판정 기준이 어떻게 달라졌는지 비교하세요.</p></div></div></section><section class="slide "><div class="lt">2차시 · 조문 판정</div><div class="rt">기말고사 이후 심화 탐구</div><div class="lead" style="margin-top:34px;color:var(--steel);font-weight:600">5단계 · 10분</div><h1 class="t" style="margin-top:6px">정리 토의 — 면책특권을 없앤다면?</h1>
+<div class="tm" data-min="10"><div class="info"><div class="steps"><div><b>1</b><span>1984년 런던 리비아 대사관 사건 — 대사관 안에서 쏜 총에 경찰관이 숨졌지만 영국은 공관 불가침 때문에 수사하지 못하고 단교로 대응</span></div><div><b>2</b><span>그런데도 각국이 제도를 유지하는 이유 — 상호주의</span></div><div><b>3</b><span>협약 전문이 밝힌 특권의 목적과 연결하기</span></div></div></div>
+<div class="clockbox"><div class="st">시작 전</div><div class="clk num">10:00</div><div class="prog"><i></i></div>
+<div class="btns"><button class="go" data-b="go">시작</button><button data-b="end">종료</button><button class="small" data-b="m">−1분</button><button class="small" data-b="p">+1분</button></div>
+<div class="sm" style="color:#8fa3b8">T 키: 시작·정지</div></div></div></section><section class="slide "><div class="lt">2차시 · 조문 판정</div><div class="rt">기말고사 이후 심화 탐구</div><h1 class="t">보고서에 남길 것</h1><div class="body"><div class="cols c2"><div class="box hi"><h3>판정관으로서</h3><ul><li>내가 판정한 사례의 판정문</li><li>판정 근거로 쓴 조문과 해석</li><li>남는 문제를 어떻게 보았는가</li></ul></div>
+<div class="box "><h3>변론자로서</h3><ul><li>파견국 측·접수국 측으로 낸 주장</li><li>상대 주장에서 가장 강했던 근거</li><li>토의에서 바뀐 생각</li></ul></div></div>
+<div class="box fill"><div class=k>주의</div><p>사건의 사실관계는 보도와 자료집으로 직접 확인한 내용만 씁니다.</p></div></div></section></div>
+<div id="nav"><button id="prev">이전</button><span id="pos" class="num"></span><button id="next">다음</button><button id="fsb">전체 화면 (F)</button></div>
+<script>
+{
+const stage=document.getElementById('stage');const S=[...document.querySelectorAll('.slide')];let i=0;
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(-50%,-50%) scale(${k})`}
+addEventListener('resize',fit);fit();
+const pos=document.getElementById('pos');
+function show(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,k)=>s.classList.toggle('on',k===i));pos.textContent=`${i+1} / ${S.length}`;try{history.replaceState(null,'','#s'+(i+1))}catch(_){}}
+const h=parseInt((location.hash||'').replace('#s',''),10);show(isNaN(h)?0:h-1);
+addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('button')&&(e.key===' '||e.key==='Enter'))return;
+ if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(i+1)}
+ if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(i-1)}
+ if(e.key==='Home')show(0);if(e.key==='End')show(S.length-1);
+ if(e.key==='t'||e.key==='T'){const t=S[i].querySelector('.tm');if(t)t._toggle()}
+ if(e.key==='f'||e.key==='F')fs()});
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+function fs(){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(_){}}
+document.getElementById('fsb').onclick=fs;
+// 타이머
+const pad=n=>String(n).padStart(2,'0');
+const fmt=s=>{const neg=s<0;s=Math.abs(Math.ceil(s));return (neg?'+':'')+pad(Math.floor(s/60))+':'+pad(s%60)};
+document.querySelectorAll('.tm').forEach(tm=>{
+ const dur=Number(tm.dataset.min)*60;let left=dur,run=false,at=0;
+ const clk=tm.querySelector('.clk'),st=tm.querySelector('.st'),bar=tm.querySelector('.prog i'),go=tm.querySelector('[data-b=go]');
+ const cur=()=>run?left-(Date.now()-at)/1000:left;
+ function draw(){const l=cur();clk.textContent=fmt(l);clk.className='clk'+(l<0?' over':l<=60?' warn':'');bar.style.width=Math.min(100,Math.max(0,(1-l/dur)*100))+'%';
+  st.textContent=run?(l<0?'시간 초과 — 마무리해 주세요':'진행 중'):(l===dur?'시작 전':l<=0?'종료':'일시 정지');go.textContent=run?'정지':'시작'}
+ function toggle(){if(run){left=cur();run=false}else{at=Date.now();run=true}draw()}
+ tm._toggle=toggle;
+ go.onclick=toggle;
+ tm.querySelector('[data-b=end]').onclick=()=>{run=false;left=dur;draw()};
+ tm.querySelector('[data-b=m]').onclick=()=>{left=cur()-60;if(run)at=Date.now();draw()};
+ tm.querySelector('[data-b=p]').onclick=()=>{left=cur()+60;if(run)at=Date.now();draw()};
+ setInterval(()=>{if(run)draw()},200);draw();
+});
+}
+</script></body></html>
