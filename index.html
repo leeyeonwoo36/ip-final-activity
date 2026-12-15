@@ -15,11 +15,20 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'IBM Plex Sans
 h1{font-size:clamp(36px,6vw,64px);line-height:1.08;margin:28px 0 10px;letter-spacing:-1px}
 .lead{color:var(--sub);font-size:18px;max-width:640px}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:36px}
-a.c{display:flex;flex-direction:column;gap:6px;border:1.5px solid var(--rule);padding:22px;color:inherit;text-decoration:none;background:#fbfbfb;min-height:200px}
-a.c:hover,a.c:focus-visible{border-color:var(--steel);outline:none}
-a.c .n{font-family:'Barlow Semi Condensed';font-size:56px;font-weight:700;color:var(--steel);line-height:1}
-a.c b{font-size:19px}
-a.c span{color:var(--sub);font-size:14.5px}
+.c{display:flex;flex-direction:column;gap:6px;border:1.5px solid var(--rule);padding:22px;background:#fbfbfb;min-height:230px}
+.c:hover,.c:focus-within{border-color:var(--steel)}
+.c .n{font-family:'Barlow Semi Condensed';font-size:56px;font-weight:700;color:var(--steel);line-height:1}
+.c b{font-size:19px}
+.c span{color:var(--sub);font-size:14.5px}
+.c .lk{display:flex;gap:6px;margin-top:auto;padding-top:12px;flex-wrap:wrap}
+.c .lk a{flex:1;text-align:center;border:1.5px solid var(--rule);padding:9px 10px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+.c .lk a.m{background:var(--navy);border-color:var(--navy);color:#fff}
+.c .lk a:hover,.c .lk a:focus-visible{border-color:var(--steel);outline:none}
+.c .lk a.m:hover,.c .lk a.m:focus-visible{background:var(--steel)}
+a.r{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border:1.5px solid var(--steel);background:#e3e9f0;color:var(--ink);padding:18px 24px;text-decoration:none;margin-top:14px}
+a.r b{font-size:19px}a.r span{color:var(--sub);font-size:14.5px}
+a.r i{font-style:normal;font-weight:600;color:var(--steel)}
+a.r:hover,a.r:focus-visible{background:#d6e0ea;outline:none}
 a.g{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:20px;background:var(--navy);color:#e9eef4;padding:28px;text-decoration:none;margin-top:14px}
 a.g b{font-size:24px;display:block}a.g span{color:#aebccb}
 a.g i{font-style:normal;border:1.5px solid #4e6884;padding:12px 20px;font-weight:600}
@@ -33,14 +42,15 @@ a.g:hover i,a.g:focus-visible i{background:var(--steel);border-color:var(--steel
 <div class="wrap">
  <div class="top"><span>2026 · 2학년 국제 정치 · 기말고사 이후 심화 탐구</span><span>4차시 · 4명</span></div>
  <h1>국가는 어떤 조건에서<br>생존하고 협력하는가</h1>
- <p class="lead">차시마다 다른 활동으로 진행합니다. 발표 슬라이드에는 단계별 타이머가 있고, 1·3차시는 AI가 다른 나라를 맡는 모의 게임으로 진행합니다.</p>
+ <p class="lead">차시마다 다른 활동으로 진행합니다. 발표 슬라이드에는 단계별 타이머가 있고, 1·3차시는 AI가 다른 나라를 맡는 모의 게임, 2·4차시는 웹 학습지로 진행합니다. 게임 기록과 학습지는 진행하는 동안 자동으로 저장됩니다.</p>
  <a class="g" href="/game/"><div><b>모의 외교 게임</b><span>1차시 모의 안보리 위기 회의 · 3차시 1904년 대한제국 외교 전략</span></div><i>게임 열기</i></a>
  <div class="grid">
-  <a class="c" href="/slides/1/"><span class="n">01</span><b>모의 안보리</b><span>90분 · 혼자 하는 웹 게임<br>거부권 앞에서 안보리는 대량 잔학 행위를 막을 수 있는가</span></a>
-  <a class="c" href="/slides/2/"><span class="n">02</span><b>면책특권 판정</b><span>50분 · 조문 적용<br>면책특권은 정의와 충돌할 때도 지켜져야 하는가</span></a>
-  <a class="c" href="/slides/3/"><span class="n">03</span><b>1904 대한제국 외교</b><span>90분 · 혼자 하는 웹 게임<br>약소국의 중립 선언은 어떤 조건에서 지켜질 수 있는가</span></a>
-  <a class="c" href="/slides/4/"><span class="n">04</span><b>국제기구와 교육</b><span>50분 · 3자 토론<br>국제기구는 각국 교육을 어떻게 바꾸는가</span></a>
+  <div class="c"><span class="n">01</span><b>모의 안보리</b><span>90분 · 혼자 하는 웹 게임<br>거부권 앞에서 안보리는 대량 잔학 행위를 막을 수 있는가</span><div class="lk"><a class="m" href="/game/">게임</a><a href="/slides/1/">슬라이드</a></div></div>
+  <div class="c"><span class="n">02</span><b>면책특권 판정</b><span>50분 · 조문 적용<br>면책특권은 정의와 충돌할 때도 지켜져야 하는가</span><div class="lk"><a class="m" href="/sheet/2/">학습지</a><a href="/slides/2/">슬라이드</a></div></div>
+  <div class="c"><span class="n">03</span><b>1904 대한제국 외교</b><span>90분 · 혼자 하는 웹 게임<br>약소국의 중립 선언은 어떤 조건에서 지켜질 수 있는가</span><div class="lk"><a class="m" href="/game/">게임</a><a href="/slides/3/">슬라이드</a></div></div>
+  <div class="c"><span class="n">04</span><b>국제기구와 교육</b><span>50분 · 3자 토론<br>국제기구는 각국 교육을 어떻게 바꾸는가</span><div class="lk"><a class="m" href="/sheet/4/">학습지</a><a href="/slides/4/">슬라이드</a></div></div>
  </div>
+ <a class="r" href="/results/"><div><b>활동 결과 모아 보기</b><br><span>네 사람의 게임 기록과 학습지를 한곳에서 읽고 내려받습니다</span></div><i>결과 보기 →</i></a>
  <p class="note">슬라이드: 방향키로 넘기기 · F 전체 화면 · T 타이머 시작·정지</p>
 </div>
 </body>

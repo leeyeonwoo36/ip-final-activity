@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ko" data-kind="sheet/ws4">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4차시 학습지 · 국제기구는 각국 교육을 어떻게 바꾸는가</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: 수행평가 학습지처럼 단정하고 공식적인 어조
+IDEA: 칸이 나뉜 종이 학습지 — 번호 붙은 문항, 쓰는 칸, 제출 도장
+PICTURE: 학습지 본문 자체가 화면의 중심, 위쪽에 이름·제출 상태 띠
+COLOUR and TYPE: 밝은 회색 바탕, 짙은 남색, 강철 청색 강조, 번호는 좁은 산세리프
+LAYOUT: 한 줄 본문 칸, 넓은 화면에서는 오른쪽에 제출 현황
+*/
+:root{color-scheme:light dark;--bg:light-dark(#f2f2f3,#12161c);--paper:light-dark(#fbfbfb,#1a2029);--ink:light-dark(#1b2330,#e6e9ee);--sub:light-dark(#5d6878,#9aa5b4);--rule:light-dark(#cdd3dc,#2f3947);--navy:#1d2d3d;--steel:light-dark(#3f6282,#7fa3c6);--pale:light-dark(#e3e9f0,#223244);--ok:light-dark(#2f6b4a,#7cc39a);--warn:light-dark(#9a6b1f,#d6bd7d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'IBM Plex Sans KR',system-ui,sans-serif;word-break:keep-all;overflow-x:clip}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--rule);background:var(--paper);border-radius:6px;padding:9px 14px;min-height:44px}
+button.pri{background:var(--navy);border-color:var(--navy);color:#fff}
+button.st{background:var(--steel);border-color:var(--steel);color:#fff}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--steel);outline-offset:2px}
+select,input,textarea{border:1px solid var(--rule);background:var(--paper);border-radius:6px;padding:10px 12px;font-size:16px;width:100%}
+textarea{min-height:90px;resize:vertical;line-height:1.55}
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(18px,3vw,40px) max(3vw,14px)}
+.top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--steel);font-weight:600;font-size:14px}
+h1{font-size:clamp(30px,4.5vw,46px);line-height:1.1;margin:14px 0 6px;letter-spacing:-.5px}
+h2{font-size:21px;margin:0}
+.lead{color:var(--sub);margin:0 0 18px;max-width:760px}
+.bar{position:sticky;top:0;z-index:4;background:var(--navy);color:#eef2f6}
+.bar .in{max-width:1180px;margin:0 auto;padding:10px max(3vw,14px);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.bar select{width:auto;background:#24364a;border-color:#3c5068;color:#fff;min-height:44px}
+.bar .st{font-size:14px;color:#c4d0dd}
+.bar button{min-height:40px;padding:6px 14px;background:#24364a;border-color:#3c5068;color:#fff}
+.bar button.go{background:#f0c674;border-color:#f0c674;color:#1d2d3d;font-weight:700}
+.tabs{display:flex;gap:6px;margin:0 0 14px}
+.tabs button.on{background:var(--steel);border-color:var(--steel);color:#fff}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+.sec{background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:18px 20px;margin-bottom:14px}
+.sec .hd{display:flex;gap:12px;align-items:baseline;justify-content:space-between;flex-wrap:wrap;border-bottom:1.5px solid var(--steel);padding-bottom:8px;margin-bottom:12px}
+.sec .no{font-family:'Barlow Semi Condensed';font-size:28px;font-weight:700;color:var(--steel);line-height:1}
+.sec .tm{font-size:13px;color:var(--sub)}
+.hint{color:var(--sub);font-size:14px;margin:0 0 10px}
+.f{margin-bottom:14px}
+.f label{display:block;font-weight:600;font-size:15px;margin-bottom:4px}
+.f .ex{display:block;font-weight:400;color:var(--sub);font-size:13.5px}
+.role{display:inline-block;background:var(--pale);color:var(--steel);font-weight:700;border-radius:5px;padding:2px 10px;font-size:14px}
+.side{position:sticky;top:76px}
+.card{background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:14px 16px;margin-bottom:12px}
+.who{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-top:1px solid var(--rule);font-size:15px}
+.who:first-of-type{border-top:0}
+.ok{color:var(--ok);font-weight:700}.wait{color:var(--warn);font-weight:700}
+table.g{width:100%;border-collapse:collapse;font-size:14px}
+table.g th{text-align:left;color:var(--steel);font-weight:600;padding:6px;border-bottom:1.5px solid var(--steel)}
+table.g td{padding:6px;border-bottom:1px solid var(--rule);vertical-align:top}
+table.g select{padding:6px;min-height:40px}
+table.g textarea{min-height:56px}
+pre.rep{white-space:pre-wrap;background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:16px;font:15px/1.7 'IBM Plex Sans KR',sans-serif;max-height:70vh;overflow:auto}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:8px;z-index:20;font-size:14px}
+.hide{display:none!important}
+.lock{opacity:.75}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.side{position:static}}
+@media(max-width:600px){table.g{font-size:13px}.stackt thead{display:none}.stackt tr{display:grid;padding:6px 0}.stackt td{border:0;padding:3px 0}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast" class="toast hide" role="status"></div>
+<script>
+// 웹 주소(스터디 서버)에서 학습지를 열 때 쓰는 저장 연결: Claude 저장소 대신 /api/store를 쓴다.
+(function(){
+ if(window.claude)return;
+ var KIND=document.documentElement.getAttribute('data-kind');
+ var CODE_KEY='ip-solo-code';
+ function code(){try{return localStorage.getItem(CODE_KEY)||''}catch(_){return ''}}
+ function setCode(v){try{localStorage.setItem(CODE_KEY,v)}catch(_){}}
+ function hdr(){return {'Content-Type':'application/json','x-access-code':code()}}
+ var listeners=[],timer=null;
+ function askCode(msg){
+  var box=document.getElementById('acodebox');
+  if(!box){
+   box=document.createElement('div');box.id='acodebox';
+   box.style.cssText='position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:50;background:#1d2d3d;color:#eef2f6;padding:12px 14px;border-radius:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;max-width:calc(100vw - 24px);box-shadow:0 6px 24px rgba(0,0,0,.25)';
+   box.innerHTML='<span id="acodemsg" style="font-size:14px"></span><input id="acodein" type="text" placeholder="접속 코드" style="width:160px;min-height:40px;padding:6px 10px;border-radius:6px;border:1px solid #3c5068;background:#24364a;color:#fff"><button id="acodebtn" style="min-height:40px;padding:6px 14px;background:#f0c674;border:0;border-radius:6px;color:#1d2d3d;font-weight:700">저장</button>';
+   document.body.appendChild(box);
+   document.getElementById('acodebtn').onclick=function(){var v=document.getElementById('acodein').value.trim();if(!v)return;setCode(v);box.remove();poll()};
+  }
+  document.getElementById('acodemsg').textContent=msg;
+ }
+ function poll(){
+  clearTimeout(timer);
+  fetch('/api/store?kind='+encodeURIComponent(KIND),{headers:hdr(),cache:'no-store'}).then(function(r){
+   if(r.status===401){askCode('접속 코드를 넣어야 저장되고 다른 사람 제출 현황이 보입니다');throw {code:'access'}}
+   if(!r.ok)throw {code:'unavailable'};
+   return r.json();
+  }).then(function(d){
+   var docs=(d.items||[]).map(function(it){return {data:function(){return it.data}}});
+   listeners.forEach(function(l){try{l.cb({docs:docs})}catch(_){}});
+  }).catch(function(e){listeners.forEach(function(l){if(l.err)try{l.err(e)}catch(_){}})})
+  .then(function(){timer=setTimeout(poll,8000)});
+ }
+ var db={
+  doc:function(path){return {set:function(body){
+   var d=Object.assign({},body);
+   try{if(typeof window.reportText==='function')d.report=window.reportText(body.name)}catch(_){}
+   return fetch('/api/store',{method:'POST',keepalive:true,headers:hdr(),body:JSON.stringify({kind:KIND,id:body.name,data:d})}).then(function(r){
+    if(r.status===401){askCode('접속 코드가 맞지 않아 이 기기에만 저장했습니다');var e=new Error('access');e.code='invalid_argument';throw e}
+    if(!r.ok){var e2=new Error('server');e2.code='unavailable';throw e2}
+   });
+  }}},
+  collection:function(){return {onSnapshot:function(cb,err){listeners.push({cb:cb,err:err});poll();return function(){}}}}
+ };
+ window.claude={use:function(name){return Promise.resolve(name==='db'?db:null)}};
+})();
+
+</script>
+<script>
+{
+const CFG={"id": "ip4e", "short": "4차시 학습지", "file": "4차시_국제기구와교육_학습지", "kicker": "2학년 국제 정치 · 기말고사 이후 심화 탐구 · 4차시", "right": "50분 · 3명", "title": "국제기구는 각국 교육을 어떻게 바꾸는가", "lead": "OECD의 국제 학업성취도 평가(PISA)를 두고 OECD 측·개혁국 측·비판 교육학자가 토론하고, 사례 네 개를 분석한 뒤 한국 교육부에 보낼 공동 권고안을 만듭니다. 쓰는 내용은 자동 저장되며, 끝나면 '보고서용 정리'에서 복사할 수 있습니다.", "names": ["이연우", "송예나", "김수민"], "roleFields": ["stance"], "sideNote": ["시간 관리", "사회자 없이 진행합니다. 입론은 4분씩, 다음 발언자가 앞사람의 시간을 잽니다. 교차 질의는 OECD 측 → 개혁국 측 → 비판 교육학자 → OECD 측 순서로 3분씩입니다."], "sections": [{"no": "A", "title": "자료 확인과 준비", "time": "5분", "fields": [{"id": "stance", "label": "내가 맡은 입장", "type": "select", "opts": ["OECD 측", "개혁국 측", "비판 교육학자"]}, {"id": "pisa", "label": "PISA를 한 문장으로", "ex": "누가, 누구를, 무엇을, 얼마마다 평가하는가", "type": "short"}, {"id": "criteria", "label": "함께 정한 판단 기준 두 가지", "ex": "예) 교육의 질 향상, 학생과 교사에게 미치는 영향", "rows": 2}, {"id": "mine", "label": "토론 전 내 실제 생각", "ex": "맡은 입장과 달라도 됩니다", "rows": 2}]}, {"no": "B", "title": "입론서", "time": "입론 4분", "roleOf": "stance", "fields": [{"id": "claim", "label": "입장의 핵심 주장 (한 문장)", "type": "short"}, {"id": "g1", "label": "근거 1 — 사례와 출처", "ex": "OECD 측 — 독일의 개혁과 형평성 자료 / 개혁국 측 — 독일 'PISA 충격', 잉글랜드 상하이 수학 교사 교류 / 비판 교육학자 — 2014년 공개 서한, 핀란드 모델", "rows": 3}, {"id": "g2", "label": "근거 2 — 사례와 출처", "rows": 3}, {"id": "concept", "label": "쓴 개념", "ex": "국제정치 개념 하나(자유주의·구성주의·현실주의, 국제기구의 영향력 등)와 교육학 개념 하나(정책 차용, 평가의 역류 효과, 교육의 맥락성 등)", "rows": 2}, {"id": "expect", "label": "예상되는 반론과 내 답", "rows": 3}]}, {"no": "C", "title": "교차 질의 기록", "time": "9분", "hint": "순서: OECD 측 → 개혁국 측, 개혁국 측 → 비판 교육학자, 비판 교육학자 → OECD 측. 한 번에 3분.", "fields": [{"id": "q1", "label": "내가 한 질문", "rows": 2}, {"id": "a1", "label": "받은 답 요약", "rows": 2}, {"id": "r1", "label": "내가 받은 질문과 내 답", "rows": 3}, {"id": "other", "label": "나머지 한 질의(내가 듣기만 한 것) 요약", "rows": 2}, {"id": "hard", "label": "가장 대답하기 어려웠던 질문과 그 이유", "rows": 2}]}, {"no": "D", "title": "사례 분석표", "time": "8분", "hint": "사례마다 PISA의 영향이 어떤 방식이었는지 고르고, PISA가 바꾼 것과 바꾸지 못한 것을 이유로 적습니다.", "fields": [{"id": "grid", "type": "grid", "label": "사례 × 영향의 방식", "corner": "사례", "rows": ["독일 — 2001년 PISA 충격", "잉글랜드 — 상하이 수학 교사 교류", "핀란드 — 모델 열풍과 하락", "한국 — PISA 2025 읽기 하락"], "cols": ["영향의 방식"], "opts": ["충격(자극)", "모방(정책 차용)", "정당화", "거리 두기"]}, {"id": "path", "label": "국제기구가 강제력 없이 각국 교육을 움직이는 공통 경로 (한 문장)", "rows": 2}]}, {"no": "E", "title": "공동 권고안 — 한국 교육부에게", "time": "10분", "hint": "상황: PISA 2025에서 한국 읽기 점수가 501점으로 2022년보다 14점 떨어지고, 하위 수준 학생 비율이 14.7%에서 17.8%로 늘었습니다.", "fields": [{"id": "myrec", "label": "내 입장에서 낸 권고와 근거", "rows": 3}, {"id": "joint", "label": "세 사람이 합의한 권고", "rows": 3}, {"id": "split", "label": "합의하지 못한 쟁점과 갈린 이유", "rows": 3}]}, {"no": "F", "title": "성찰과 보고서 초안", "time": "6분 + 활동 후", "hint": "탐구 질문 → 맡은 입장의 근거 → 받은 질의와 답 → 사례 분석표 → 공동 권고안 → 최종 입장 순서로 씁니다.", "fields": [{"id": "shift", "label": "입장이 바뀐 점 또는 바뀌지 않은 이유", "rows": 3}, {"id": "gap", "label": "맡은 입장과 내 실제 생각의 차이", "rows": 2}, {"id": "concl", "label": "결론 — 국제정치 개념 하나와 교육학 개념 하나를 넣어 3문장 안팎", "rows": 4}, {"id": "limit", "label": "이 활동의 한계", "ex": "사례 수, 점수 자료의 한계, 역할 토론의 한계 등", "rows": 3}, {"id": "src", "label": "확인한 자료", "ex": "OECD PISA 2025 결과 보고서, 교육부 발표, 관련 기사 등 — 제목과 출처", "rows": 3}]}]};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=s=>document.querySelector(s);
+const ls=(k,d)=>{try{return localStorage.getItem(k)??d}catch(_){return d}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(_){}};
+const KEY='ws-'+CFG.id;
+let me=ls(KEY+'-me','');
+let tab='sheet';let db=null,downloads=null;let all={};let dirty=false,saving=false,saveT=null,loadT=null,stale=false;
+let local={};try{local=JSON.parse(ls(KEY+'-local','{}'))}catch(_){local={}}
+const sid=n=>'s'+(CFG.names.indexOf(n)+1);
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.remove('hide');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.add('hide'),2400)}
+function mine(){return all[me]||{answers:{},submitted:false}}
+function val(id){return (mine().answers||{})[id]??''}
+function roleFor(sec){const a=mine().answers||{};return sec.role?sec.role(a,CFG):null}
+// ---- 렌더
+function render(){
+ const app=$('#app');
+ const keep={};app.querySelectorAll('[data-f]').forEach(el=>{keep[el.dataset.f]=el.value});
+ const foc=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.f:null;
+ const st=me?mine():null;
+ app.innerHTML=`<div class="bar"><div class="in"><b>${esc(CFG.short)}</b>
+  <select id="me" aria-label="이름">${['',...CFG.names].map(n=>`<option value="${esc(n)}" ${n===me?'selected':''}>${n?esc(n):'이름 선택'}</option>`).join('')}</select>
+  <span class="st">${!me?'이름을 고르세요':st.submitted?`제출 완료 · ${esc(st.submittedAt||'')}`:saving?'저장 중…':dirty?'저장 대기':st.updatedAt?`자동 저장됨 · ${esc(st.updatedAt)}`:'작성 전'}${db?'':' · 이 기기에만 저장'}${stale?' · 서버 응답 지연':''}</span>
+  <span style="flex:1"></span>
+  ${me?(st.submitted?`<button data-a="unsubmit">수정하기</button>`:`<button class="go" data-a="submit">제출</button>`):''}
+ </div></div>
+ <div class="wrap">
+  <div class="top"><span>${esc(CFG.kicker)}</span><span>${esc(CFG.right)}</span></div>
+  <h1>${esc(CFG.title)}</h1><p class="lead">${esc(CFG.lead)}</p>
+  <div class="tabs"><button class="${tab==='sheet'?'on':''}" data-a="tab" data-v="sheet">학습지</button><button class="${tab==='report'?'on':''}" data-a="tab" data-v="report">보고서용 정리</button><button class="${tab==='all'?'on':''}" data-a="tab" data-v="all">제출 현황</button></div>
+  ${tab==='sheet'?sheet():tab==='report'?report():overview()}
+ </div>`;
+ app.querySelectorAll('[data-f]').forEach(el=>{if(keep[el.dataset.f]!==undefined&&document.activeElement!==el&&dirty)el.value=keep[el.dataset.f]});
+ if(foc){const el=app.querySelector(`[data-f="${CSS.escape(foc)}"]`);if(el)el.focus({preventScroll:true})}
+}
+function field(f){
+ const v=val(f.id);const dis=mine().submitted?'disabled':'';
+ if(f.type==='select')return `<div class="f"><label for="f-${f.id}">${esc(f.label)}${f.ex?`<span class="ex">${esc(f.ex)}</span>`:''}</label><select id="f-${f.id}" data-f="${f.id}" ${dis}><option value="">선택</option>${f.opts.map(o=>`<option ${v===o?'selected':''}>${esc(o)}</option>`).join('')}</select></div>`;
+ if(f.type==='grid'){return `<div class="f"><label>${esc(f.label)}${f.ex?`<span class="ex">${esc(f.ex)}</span>`:''}</label><table class="g stackt"><thead><tr><th>${esc(f.corner)}</th>${f.cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${f.rows.map((r,ri)=>`<tr><td><b>${esc(r)}</b></td>${f.cols.map((c,ci)=>{const id=`${f.id}_${ri}_${ci}`;const iv=val(id),tv=val(id+'_r');return `<td><select data-f="${id}" aria-label="${esc(r+' '+c)}" ${dis}><option value="">—</option>${f.opts.map(o=>`<option ${iv===o?'selected':''}>${esc(o)}</option>`).join('')}</select><textarea data-f="${id}_r" placeholder="이유" aria-label="${esc(r+' '+c+' 이유')}" ${dis}>${esc(tv)}</textarea></td>`}).join('')}</tr>`).join('')}</tbody></table></div>`}
+ const tag=f.type==='short'?`<input id="f-${f.id}" data-f="${f.id}" value="${esc(v)}" placeholder="${esc(f.ph||'')}" ${dis}>`:`<textarea id="f-${f.id}" data-f="${f.id}" rows="${f.rows||3}" placeholder="${esc(f.ph||'')}" ${dis}>${esc(v)}</textarea>`;
+ return `<div class="f"><label for="f-${f.id}">${esc(f.label)}${f.ex?`<span class="ex">${esc(f.ex)}</span>`:''}</label>${tag}</div>`;
+}
+function sheet(){
+ if(!me)return `<div class="sec"><h2>이름을 먼저 고르세요</h2><p class="hint">위쪽 남색 띠에서 내 이름을 고르면 내 학습지가 열립니다. 쓰는 내용은 자동으로 저장되고, 다 쓰면 '제출'을 누르세요.</p></div>`;
+ const secs=CFG.sections.map((s,i)=>{
+  const role=s.roleOf?ROLE[s.roleOf](mine().answers||{}):null;
+  const fs=s.fields.filter(f=>!f.for||(role&&f.for.includes(role)));
+  return `<div class="sec ${mine().submitted?'lock':''}"><div class="hd"><div style="display:flex;gap:10px;align-items:baseline"><span class="no">${esc(s.no)}</span><h2>${esc(s.title)}</h2>${role?`<span class="role">내 역할 · ${esc(role)}</span>`:''}</div><span class="tm">${esc(s.time||'')}</span></div>${s.hint?`<p class="hint">${esc(s.hint)}</p>`:''}${s.roleOf&&!role?'<p class="hint">A칸에서 내 번호나 입장을 먼저 고르면 이 칸이 열립니다.</p>':''}${fs.map(field).join('')}</div>`}).join('');
+ return `<div class="grid"><div>${secs}<div class="sec"><div class="row" style="display:flex;gap:10px;flex-wrap:wrap">${mine().submitted?'<button data-a="unsubmit">수정하기</button>':'<button class="pri" data-a="submit">제출</button>'}<button data-a="tab" data-v="report">보고서용 정리 보기</button></div></div></div><div class="side">${statusCard()}${CFG.sideNote?`<div class="card"><b>${esc(CFG.sideNote[0])}</b><p class="hint" style="margin:6px 0 0">${esc(CFG.sideNote[1])}</p></div>`:''}</div></div>`;
+}
+function statusCard(){
+ return `<div class="card"><b>제출 현황</b>${CFG.names.map(n=>{const d=all[n];return `<div class="who"><span>${esc(n)}</span>${d&&d.submitted?`<span class="ok">제출 ${esc(d.submittedAt||'')}</span>`:d&&d.updatedAt?'<span class="wait">작성 중</span>':'<span class="hint" style="margin:0">미작성</span>'}</div>`}).join('')}</div>`;
+}
+const ROLE={ stance:a=>a.stance||null };
+function reportText(name){
+ const d=all[name]||{answers:{}};const a=d.answers||{};
+ const L=[`# ${CFG.title} — ${name}`,`${CFG.kicker}`,''];
+ for(const s of CFG.sections){
+  const role=s.roleOf?ROLE[s.roleOf](a):null;
+  const fs=s.fields.filter(f=>!f.for||(role&&f.for.includes(role)));
+  const lines=[];
+  for(const f of fs){
+   if(f.type==='grid'){const rows=[];f.rows.forEach((r,ri)=>f.cols.forEach((c,ci)=>{const id=`${f.id}_${ri}_${ci}`;if(a[id]||a[id+'_r'])rows.push(`- ${r} · ${c}: ${a[id]||'—'}${a[id+'_r']?' — '+a[id+'_r']:''}`)}));if(rows.length)lines.push(`${f.label}`,...rows);continue}
+   const v=String(a[f.id]||'').trim();if(v)lines.push(`${f.label}: ${v}`);
+  }
+  if(lines.length)L.push(`## ${s.no}. ${s.title}${role?' (내 역할: '+role+')':''}`,...lines,'');
+ }
+ return L.join('\n');
+}
+function report(){
+ const name=me||CFG.names[0];
+ return `<div class="sec"><div class="hd"><h2>보고서용 정리</h2><select id="rname" style="width:auto">${CFG.names.map(n=>`<option ${n===name?'selected':''}>${esc(n)}</option>`).join('')}</select></div>
+  <p class="hint">학습지에 쓴 내용을 보고서 순서대로 모았습니다. 복사해서 보고서에 붙여 넣고, 근거는 실제 자료로 다시 확인하세요.</p>
+  <pre class="rep" id="rtext">${esc(reportText(name))}</pre>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="pri" data-a="copy">복사</button><button data-a="dl">파일로 내려받기</button></div></div>`;
+}
+function overview(){
+ return `<div class="grid"><div>${CFG.names.map(n=>{const d=all[n];return `<div class="sec"><div class="hd"><h2>${esc(n)}</h2><span class="${d&&d.submitted?'ok':'wait'}">${d&&d.submitted?'제출 '+esc(d.submittedAt||''):d&&d.updatedAt?'작성 중':'미작성'}</span></div><pre class="rep" style="max-height:320px">${esc(d?reportText(n):'아직 작성한 내용이 없습니다.')}</pre></div>`}).join('')}</div><div class="side">${statusCard()}<div class="card"><button class="pri" data-a="dlall" style="width:100%">세 사람 모두 내려받기</button></div></div></div>`;
+}
+// ---- 저장
+function nowS(){const d=new Date();return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`}
+function onInput(el){
+ if(!me)return;const d=all[me]=all[me]||{answers:{},submitted:false};if(d.submitted)return;
+ d.answers={...(d.answers||{}),[el.dataset.f]:el.value};dirty=true;
+ clearTimeout(saveT);saveT=setTimeout(save,1200);
+ const st=$('.bar .st');if(st)st.textContent='저장 대기';
+ if(el.tagName==='SELECT'&&CFG.roleFields.includes(el.dataset.f)){save();render()}
+}
+async function save(){
+ if(!me||saving)return;const d=all[me];if(!d)return;
+ d.updatedAt=nowS();dirty=false;saving=true;
+ const body={name:me,answers:d.answers||{},submitted:!!d.submitted,submittedAt:d.submittedAt||'',updatedAt:d.updatedAt};
+ local[me]=body;lsSet(KEY+'-local',JSON.stringify(local));
+ if(db){try{await db.doc(`sheets/${sid(me)}`).set(body)}catch(e){toast(e?.code==='invalid_argument'?'저장 권한이 없습니다. 이 기기에만 저장합니다':'저장에 실패했습니다. 잠시 뒤 다시 저장됩니다');if(e?.code==='unavailable'){dirty=true;setTimeout(save,3000)}}}
+ saving=false;const st=$('.bar .st');if(st&&!dirty)st.textContent=`자동 저장됨 · ${d.updatedAt}`;
+ if(dirty){clearTimeout(saveT);saveT=setTimeout(save,1200)}
+}
+async function setSubmitted(v){
+ if(!me)return;const d=all[me]=all[me]||{answers:{}};
+ document.querySelectorAll('[data-f]').forEach(el=>{d.answers={...(d.answers||{}),[el.dataset.f]:el.value}});
+ d.submitted=v;d.submittedAt=v?nowS():'';await save();render();toast(v?'제출했습니다':'다시 수정할 수 있습니다');
+}
+function download(name,txt){
+ const fn=`${CFG.file}_${name}.md`;
+ if(downloads){downloads.save({filename:fn,data:txt}).then(()=>toast('내려받았습니다'),()=>copy(txt));return}
+ copy(txt);
+}
+function copy(txt){navigator.clipboard.writeText(txt).then(()=>toast('복사했습니다'),()=>toast('복사가 막혔습니다. 글을 직접 선택해 복사하세요'))}
+// ---- 이벤트
+document.addEventListener('input',e=>{if(e.target.dataset&&e.target.dataset.f)onInput(e.target)});
+document.addEventListener('change',e=>{
+ if(e.target.id==='me'){if(dirty)save();me=e.target.value;lsSet(KEY+'-me',me);if(me&&!all[me])all[me]=local[me]||{answers:{},submitted:false};render();scrollTo({top:0})}
+ if(e.target.id==='rname'){$('#rtext').textContent=reportText(e.target.value)}
+ if(e.target.dataset&&e.target.dataset.f&&e.target.tagName==='SELECT')onInput(e.target);
+});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+ if(a==='tab'){if(dirty)save();tab=b.dataset.v;render();scrollTo({top:0})}
+ if(a==='submit')setSubmitted(true);
+ if(a==='unsubmit')setSubmitted(false);
+ if(a==='copy')copy($('#rtext').textContent);
+ if(a==='dl'){const n=$('#rname').value;download(n,reportText(n))}
+ if(a==='dlall')download('전체',CFG.names.map(reportText).join('\n\n---\n\n'));
+});
+addEventListener('beforeunload',()=>{if(dirty)save()});
+// ---- 시작
+for(const n in local)all[n]=local[n];
+render();
+(async()=>{
+ try{downloads=await claude.use('downloads')}catch(_){downloads=null}
+ try{db=await claude.use('db')}catch(_){db=null}
+ if(!db){render();return}
+ loadT=setTimeout(()=>{stale=true;render()},10000);
+ db.collection('sheets').onSnapshot(snap=>{
+  clearTimeout(loadT);stale=false;
+  snap.docs.forEach(d=>{const v=d.data();if(!v||!CFG.names.includes(v.name))return;if(v.name===me&&(dirty||saving))return;all[v.name]=v});
+  const act=document.activeElement;const typing=act&&act.dataset&&act.dataset.f;
+  if(!typing||tab!=='sheet')render();else{const sc=document.querySelector('.side');if(sc)sc.innerHTML=statusCard()+(CFG.sideNote?`<div class="card"><b>${esc(CFG.sideNote[0])}</b><p class="hint" style="margin:6px 0 0">${esc(CFG.sideNote[1])}</p></div>`:'')}
+ },()=>{clearTimeout(loadT);stale=true;render()});
+})();
+}
+</script>
+</body>
+</html>

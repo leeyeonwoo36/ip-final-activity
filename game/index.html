@@ -254,7 +254,21 @@ const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(_){}};
 const lsDel=k=>{try{localStorage.removeItem(k)}catch(_){}};
 let lob={name:ls('ip-solo-name','이연우'),game:ls('ip-solo-game','sc'),role:null,patron:ls('ip-solo-patron','미국')};
 const skey=(g,n)=>`ip-solo-${g}-${n}`;
-function save(){if(S)lsSet(skey(S.game,S.name),JSON.stringify(S))}
+function save(){if(S){lsSet(skey(S.game,S.name),JSON.stringify(S));if(server){clearTimeout(syncT);syncT=setTimeout(()=>syncNow(false),1500)}}}
+let syncT=null,syncMsg='';
+function stageLabel(){try{return S.game==='sc'?(SC_RD[S.rd]?.n||''):(K_RD[S.rd]||'')}catch(_){return ''}}
+function setSync(t){syncMsg=t;const el=document.getElementById('syncst');if(el)el.textContent=t}
+async function syncNow(manual){
+ if(!server||!S)return false;clearTimeout(syncT);syncT=null;
+ let record='',report='';try{record=recordText()}catch(_){}try{report=repText()}catch(_){}
+ const data={game:S.game,name:S.name,role:S.game==='sc'?roleName(S.role):'황제 겸 외부대신',patron:S.patron||'',started:S.started,stage:stageLabel(),done:!!S.analysis,record,report};
+ try{
+  const r=await fetch('/api/store',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','x-access-code':ls('ip-solo-code','')},body:JSON.stringify({kind:'game/'+S.game,id:S.name+'|'+S.started,data})});
+  if(!r.ok){const d=await r.json().catch(()=>({}));throw new Error(r.status===401?'접속 코드가 맞지 않습니다':(d.error||'저장 실패'))}
+  setSync('서버 저장됨 '+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'}));return true;
+ }catch(e){setSync('서버 저장 실패');if(manual)toast('저장하지 못했습니다: '+(e.message||'네트워크 오류'));return false}
+}
+addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&syncT)syncNow(false)});
 function loadS(g,n){try{const x=JSON.parse(ls(skey(g,n),'null'));return x&&x.game?x:null}catch(_){return null}}
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.remove('hide');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.add('hide'),2600)}
 function log(kind,who,text,extra){S.log.push({t:nowT(),rd:S.rd,kind,who,text,...(extra||{})})}
@@ -526,7 +540,7 @@ function repCard(){
   ${REP_F.map(([k,l])=>`<tr><td><b>${l}</b></td><td style="white-space:pre-wrap">${esc(o[k]||'')}</td><td><button class="ghost" style="min-height:30px;padding:3px 8px;font-size:12.5px" data-act="repcp" data-v="${k}">복사</button></td></tr>`).join('')}
   <tr><td><b>4번 표 · 모임 내 역할</b></td><td>${esc(o.myRow?.role||'')}</td><td><button class="ghost" style="min-height:30px;padding:3px 8px;font-size:12.5px" data-act="repcp" data-v="role">복사</button></td></tr>
   <tr><td><b>4번 표 · 주제와 내용 및 소감</b></td><td>${esc(o.myRow?.text||'')}</td><td><button class="ghost" style="min-height:30px;padding:3px 8px;font-size:12.5px" data-act="repcp" data-v="row">복사</button></td></tr></table>
-  <div class="row"><button class="st" data-act="repall">전체 복사</button><button data-act="repdl">보고서 문장 내려받기</button></div>
+  <div class="row"><button class="st" data-act="repall">전체 복사</button><button data-act="repdl">${server?'보고서 문장 저장':'보고서 문장 내려받기'}</button></div>
   <p class="sub">한글 파일의 같은 칸에 붙여 넣으세요. 표의 사실(표결 수, 조항, 결정)은 내 기록과 맞는지 한 번 확인하고, 필요한 곳은 직접 고치세요.</p>`:''}</div>`;
 }
 async function copyTxt(t){try{await navigator.clipboard.writeText(t);toast('복사했습니다')}catch(_){toast('복사가 막혔습니다. 내려받기를 쓰세요')}}
@@ -546,7 +560,7 @@ function lobby(){
  return `<div class="wrap">
  <div class="lab">2026 · 2학년 국제 정치 · 기말고사 이후 심화 탐구</div>
  <h1 style="margin-top:6px">혼자 하는 모의 외교 게임</h1>
- <p class="sub" style="max-width:760px">각자 자기 기기에서 혼자 플레이합니다. 다른 나라와 인물은 모두 AI가 맡습니다. 끝나면 '기록 내려받기'로 저장하고, 네 사람의 결과를 비교합니다.</p>
+ <p class="sub" style="max-width:760px">각자 자기 기기에서 혼자 플레이합니다. 다른 나라와 인물은 모두 AI가 맡습니다. ${server?'진행하는 동안 결과가 스터디 서버에 자동으로 저장되고, 결과 화면에서 네 사람의 기록을 모아 볼 수 있습니다.':'끝나면 \'기록 내려받기\'로 저장하고, 네 사람의 결과를 비교합니다.'}</p>
  <div class="hero">
   <div class="card stack">
    <div class="lab">1. 내 이름</div>
@@ -577,7 +591,7 @@ function lobby(){
 function topbar(rds,cur,title){
  return `<div class="top"><div class="in"><span class="t">${title}</span><div class="steps">${rds.map((n,i)=>`<button class="${i===cur?'on':i<cur?'done':''}" data-act="goto" data-v="${i}" ${i>maxRd()?'disabled':''}>${i+1}. ${esc(n)}</button>`).join('')}</div>
  <span class="pill" style="background:#24364a;color:#dfe7ef">${esc(S.name)}${S.game==='sc'?' · '+esc(roleName(S.role)):' · 황제'}</span>
- <button data-act="export" style="min-height:34px;padding:4px 12px;background:#24364a;border-color:#24364a;color:#fff">기록 내려받기</button>
+ ${server?`<span id="syncst" class="sub" style="color:#c4d0dd;font-size:13px">${esc(syncMsg||'자동 저장')}</span>`:''}<button data-act="export" style="min-height:34px;padding:4px 12px;background:#24364a;border-color:#24364a;color:#fff">${server?'지금 저장':'기록 내려받기'}</button>
  <button data-act="lobby" style="min-height:34px;padding:4px 12px;background:transparent;border-color:#3c5068;color:#c4d0dd">처음 화면</button></div></div>`;
 }
 function maxRd(){return Math.max(S.maxRd||0,S.rd)}
@@ -612,7 +626,7 @@ function scView(){
   :`<p class="sub">${S.role==='sg'?'사무총장은 표결권이 없습니다. 표결 직전 마지막 중재 발언을 합니다.':'엘도니아는 표결권이 없습니다. 이사국들에게 마지막으로 호소합니다.'}</p><textarea id="appeal" placeholder="마지막 발언 두세 문장"></textarea><button class="st" data-act="vote">발언하고 표결 보기</button>${spin('vote','표결하는')}`}
   </div>${nav(!!R2)}`}
  if(S.rd===5){const A=S.analysis;act=`<div class="card stack"><h2>결과 분석</h2>${A?`<p>${esc(A.summary)}</p><p><b>내 선택의 영향</b> — ${esc(A.myImpact)}</p><h3>결과를 결정한 요인</h3><ul>${(A.factors||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h3>실제 사례와 비교할 관점</h3><ul>${(A.compare||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:`<button class="pri" data-act="ana" ${S.result?'':'disabled'}>AI 분석 받기</button>${spin('ana','분석하는')}`}</div>
-  ${A?`<div class="card stack"><h3>나의 답 (보고서 재료)</h3>${(A.questions||[]).map((q,i)=>`<div><div class="lab">${esc(q)}</div><textarea id="rf${i}">${esc(S.reflect[i]||'')}</textarea></div>`).join('')}<button class="st" data-act="rfsave">답 저장</button><p class="sub">다 쓰면 위쪽 '기록 내려받기'를 눌러 저장하세요. 네 사람의 기록을 모아 비교합니다.</p></div>`:''}${repCard()}`}
+  ${A?`<div class="card stack"><h3>나의 답 (보고서 재료)</h3>${(A.questions||[]).map((q,i)=>`<div><div class="lab">${esc(q)}</div><textarea id="rf${i}">${esc(S.reflect[i]||'')}</textarea></div>`).join('')}<button class="st" data-act="rfsave">답 저장</button><p class="sub">${server?'답은 자동으로 서버에 저장됩니다. 결과 화면에서 네 사람의 기록을 모아 비교합니다.':'다 쓰면 위쪽 \'기록 내려받기\'를 눌러 저장하세요. 네 사람의 기록을 모아 비교합니다.'}</p></div>`:''}${repCard()}`}
  return topbar(SC_RD.map(x=>x.n),S.rd,'1차시 · 모의 안보리')+`<div class="wrap"><div class="lab">${S.rd+1}/${SC_RD.length} 라운드 · 권장 ${R.m}분</div><h2>${esc(R.n)}</h2><p class="sub">${esc(R.h)}</p>
  <div class="main" style="margin-top:12px"><div class="stack">${board()}${S.rd!==3||S.role!=='pen'?draftBox(false):''}${logBox()}</div><div class="stack">${act}</div></div></div>`;
 }
@@ -633,7 +647,7 @@ function kView(){
  else{const E=S.ending,A=S.analysis;act=`<div class="card stack"><h2>결말</h2>${E?`<div class="result">${esc(E.outcome)}</div><p>${esc(E.summary)}</p><p><b>결과를 가른 조건</b> — ${esc(E.key)}</p>`:'<p class="sub">결말이 없습니다.</p>'}</div>
   <div class="card"><h3>실제 역사</h3><table class="t">${K_HIST.map(h=>`<tr><td><b>${esc(h[0])}</b></td><td>${esc(h[1])}</td></tr>`).join('')}</table></div>
   <div class="card stack"><h2>분석</h2>${A?`<p><b>실제 고종과 비교</b> — ${esc(A.compare)}</p><p><b>선택인가, 조건인가</b> — ${esc(A.choiceVsCond)}</p><h3>중립이 성립하는 조건</h3><ul>${(A.conditions||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h3>가상 실험의 한계</h3><ul>${(A.limits||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:`<button class="pri" data-act="kana">AI 분석 받기</button>${spin('kana','분석하는')}`}</div>
-  ${A?`<div class="card stack"><h3>나의 답 (보고서 재료)</h3>${(A.questions||[]).map((q,i)=>`<div><div class="lab">${esc(q)}</div><textarea id="rf${i}">${esc(S.reflect[i]||'')}</textarea></div>`).join('')}<button class="st" data-act="rfsave">답 저장</button><p class="sub">다 쓰면 위쪽 '기록 내려받기'로 저장하세요. 네 사람의 결말을 모아 비교합니다.</p></div>`:''}${repCard()}`}
+  ${A?`<div class="card stack"><h3>나의 답 (보고서 재료)</h3>${(A.questions||[]).map((q,i)=>`<div><div class="lab">${esc(q)}</div><textarea id="rf${i}">${esc(S.reflect[i]||'')}</textarea></div>`).join('')}<button class="st" data-act="rfsave">답 저장</button><p class="sub">${server?'답은 자동으로 서버에 저장됩니다. 결과 화면에서 네 사람의 결말을 모아 비교합니다.':'다 쓰면 위쪽 \'기록 내려받기\'로 저장하세요. 네 사람의 결말을 모아 비교합니다.'}</p></div>`:''}${repCard()}`}
  const prev=last?last.before:null;
  return topbar(K_RD,S.rd,'3차시 · 1904 대한제국')+`<div class="wrap"><div class="main"><div class="stack">
   <div class="card stack"><h3>대한제국 지표</h3>${meters(S.rd<4&&S.hist.find(h=>h.rd===S.rd)?prev:null)}<p class="sub">'일본의 압박'은 높을수록 위험합니다.</p></div>
@@ -664,8 +678,8 @@ function recordText(){
 function saveBlob(fn,txt){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain;charset=utf-8'}));a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);return true}catch(_){return false}}
 async function exportRec(){
  const fn=`${S.game==='sc'?'1차시_모의안보리':'3차시_1904외교'}_${S.name}_${new Date().toLocaleDateString('sv-SE')}.md`;const txt=recordText();
+ if(server){if(await syncNow(true))toast('저장했습니다. 결과 화면에서 볼 수 있습니다');return}
  if(downloads){try{await downloads.save({filename:fn,data:txt});toast('기록 파일을 내려받았습니다');return}catch(_){}}
- if(server&&saveBlob(fn,txt)){toast('기록 파일을 내려받았습니다');return}
  try{await navigator.clipboard.writeText(txt);toast('내려받기가 막혀 기록을 복사했습니다. 메모 앱에 붙여 넣으세요')}catch(_){toast('내려받기와 복사가 모두 막혔습니다')}
 }
 /* ===================== 조작 ===================== */
@@ -704,7 +718,7 @@ document.addEventListener('click',async ev=>{
   case 'repmake':await repMake();return;
   case 'repcp':{const o=S.rep?.out;if(!o)return;copyTxt(v==='role'?o.myRow?.role||'':v==='row'?o.myRow?.text||'':o[v]||'');return}
   case 'repall':copyTxt(repText());return;
-  case 'repdl':{const fn=`스터디보고서_${S.rep.round}회차_${S.name}.txt`;const txt=repText();if(downloads){try{await downloads.save({filename:fn,data:txt});toast('내려받았습니다');return}catch(_){}}if(server&&saveBlob(fn,txt)){toast('내려받았습니다');return}copyTxt(txt);return}
+  case 'repdl':{if(server){if(await syncNow(true))toast('보고서 문장까지 저장했습니다');return}const fn=`스터디보고서_${S.rep.round}회차_${S.name}.txt`;const txt=repText();if(downloads){try{await downloads.save({filename:fn,data:txt});toast('내려받았습니다');return}catch(_){}}if(server&&saveBlob(fn,txt)){toast('내려받았습니다');return}copyTxt(txt);return}
   default:return;
  }
  render();

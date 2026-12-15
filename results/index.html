@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>활동 결과 모아 보기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f2f3;--paper:#fbfbfb;--ink:#1b2330;--sub:#5d6878;--rule:#cfd5de;--navy:#1d2d3d;--steel:#3f6282;--pale:#e3e9f0;--ok:#2f6b4a;--warn:#9a6b1f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'IBM Plex Sans KR',system-ui,sans-serif;word-break:keep-all}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--rule);background:var(--paper);border-radius:6px;padding:8px 14px;min-height:42px}
+button.pri{background:var(--navy);border-color:var(--navy);color:#fff}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--steel);outline-offset:2px}
+input{border:1px solid var(--rule);background:#fff;border-radius:6px;padding:9px 12px;min-height:42px}
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(20px,4vw,48px) max(4vw,16px)}
+.top{display:flex;justify-content:space-between;color:var(--steel);font-weight:500;font-size:14px;gap:12px;flex-wrap:wrap}
+.top a{color:var(--steel)}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:18px 0 8px;letter-spacing:-.5px}
+.lead{color:var(--sub);margin:0 0 20px;max-width:720px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button.on{background:var(--steel);border-color:var(--steel);color:#fff}
+.tabs .c{font-family:'Barlow Semi Condensed';font-weight:700;margin-left:6px}
+.item{background:var(--paper);border:1px solid var(--rule);border-radius:8px;margin-bottom:12px}
+.item summary{list-style:none;cursor:pointer;padding:14px 18px;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.item summary::-webkit-details-marker{display:none}
+.item summary b{font-size:19px}
+.tag{display:inline-block;background:var(--pale);color:var(--steel);font-weight:600;border-radius:5px;padding:1px 9px;font-size:14px}
+.ok{color:var(--ok);font-weight:700}.wait{color:var(--warn);font-weight:700}
+.meta{color:var(--sub);font-size:14px;margin-left:auto}
+.body{border-top:1px solid var(--rule);padding:14px 18px}
+pre{white-space:pre-wrap;word-break:break-word;font:14.5px/1.65 'IBM Plex Sans KR',system-ui,sans-serif;background:#fff;border:1px solid var(--rule);border-radius:6px;padding:14px;max-height:560px;overflow:auto;margin:8px 0 12px}
+h3{font-size:16px;margin:4px 0 0;color:var(--steel)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.empty{color:var(--sub);background:var(--paper);border:1px dashed var(--rule);border-radius:8px;padding:24px;text-align:center}
+.msg{color:var(--sub);font-size:14px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:6px;opacity:0;transition:opacity .2s;pointer-events:none}
+#toast.on{opacity:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top"><span>2026 · 2학년 국제 정치 · 기말고사 이후 심화 탐구</span><a href="/">처음 화면</a></div>
+ <h1>활동 결과 모아 보기</h1>
+ <p class="lead">1·3차시 게임 기록과 2·4차시 학습지가 진행하는 동안 자동으로 이곳에 저장됩니다. 사람마다 펼쳐서 읽고, 복사하거나 파일로 내려받을 수 있습니다.</p>
+ <div class="bar">
+  <input id="code" type="text" placeholder="접속 코드" style="width:180px" aria-label="접속 코드">
+  <button class="pri" id="load">불러오기</button>
+  <span class="msg" id="msg"></span>
+ </div>
+ <div class="tabs" id="tabs"></div>
+ <div id="list"></div>
+</div>
+<div id="toast" role="status"></div>
+<script>
+(function(){
+const TABS=[['game/sc','1차시 모의 안보리'],['game/k','3차시 1904 외교'],['sheet/ws2','2차시 학습지'],['sheet/ws4','4차시 학습지']];
+const KEY='ip-solo-code';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ls=(k,d)=>{try{return localStorage.getItem(k)??d}catch(_){return d}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(_){}};
+let items=[],tab=ls('ip-results-tab','game/sc'),loading=false;
+const fmt=iso=>{if(!iso)return '';const d=new Date(iso);return isNaN(d)?String(iso):d.toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})};
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2200)}
+function textOf(it){
+ const d=it.data||{};
+ if(it.kind.startsWith('game/'))return d.record||'(기록 없음)';
+ if(d.report)return d.report;
+ return [`# ${d.name||it.id}`,...Object.entries(d.answers||{}).map(([k,v])=>`[${k}]\n${v}`)].join('\n\n');
+}
+function fileName(it){
+ const d=it.data||{};const label=(TABS.find(t=>t[0]===it.kind)||[,''])[1].replace(/\s+/g,'_');
+ return `${label}_${d.name||it.id}.md`;
+}
+function download(name,txt){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/markdown;charset=utf-8'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+async function copy(txt){try{await navigator.clipboard.writeText(txt);toast('복사했습니다')}catch(_){toast('복사가 막혔습니다. 내려받기를 쓰세요')}}
+function render(){
+ const counts=Object.fromEntries(TABS.map(([k])=>[k,items.filter(i=>i.kind===k).length]));
+ $('#tabs').innerHTML=TABS.map(([k,n])=>`<button data-tab="${k}" class="${k===tab?'on':''}">${esc(n)}<span class="c">${counts[k]}</span></button>`).join('')+(items.length?`<button data-act="all">이 탭 모두 내려받기</button>`:'');
+ const rows=items.filter(i=>i.kind===tab);
+ if(!rows.length){$('#list').innerHTML=`<div class="empty">${items.length||loading?'아직 저장된 결과가 없습니다.':'접속 코드를 넣고 \'불러오기\'를 누르세요.'}</div>`;return}
+ $('#list').innerHTML=rows.map((it,i)=>{
+  const d=it.data||{};const idx=items.indexOf(it);
+  let head;
+  if(it.kind.startsWith('game/'))head=`<b>${esc(d.name)}</b><span class="tag">${esc(d.role||'')}${d.patron&&it.kind==='game/sc'&&d.role&&d.role.includes('후원')?' · '+esc(d.patron):''}</span>${d.done?'<span class="ok">분석까지 완료</span>':`<span class="wait">진행 중 · ${esc(d.stage||'')}</span>`}${d.report?'<span class="tag">보고서 문장 있음</span>':''}`;
+  else head=`<b>${esc(d.name)}</b>${d.submitted?`<span class="ok">제출 ${esc(d.submittedAt||'')}</span>`:'<span class="wait">작성 중</span>'}`;
+  const body=it.kind.startsWith('game/')
+   ?`${d.report?`<h3>학교 보고서 정리</h3><pre>${esc(d.report)}</pre>`:''}<h3>전체 기록</h3><pre>${esc(d.record||'')}</pre>`
+   :`<pre>${esc(textOf(it))}</pre>`;
+  return `<details class="item"><summary>${head}<span class="meta">${d.started?'시작 '+esc(String(d.started).slice(0,10))+' · ':''}저장 ${esc(fmt(it.savedAt))}</span></summary><div class="body">${body}<div class="row"><button data-act="copy" data-i="${idx}">전체 복사</button>${d.report&&it.kind.startsWith('game/')?`<button data-act="copyrep" data-i="${idx}">보고서 정리만 복사</button>`:''}<button data-act="dl" data-i="${idx}">파일로 내려받기</button></div></div></details>`;
+ }).join('');
+}
+async function load(){
+ const code=$('#code').value.trim();lsSet(KEY,code);
+ loading=true;$('#msg').textContent='불러오는 중…';
+ try{
+  const r=await fetch('/api/store',{headers:{'x-access-code':code},cache:'no-store'});
+  const d=await r.json().catch(()=>({}));
+  if(r.status===401){$('#msg').textContent='접속 코드가 맞지 않습니다.';items=[];render();return}
+  if(!r.ok){$('#msg').textContent=d.error||'불러오지 못했습니다.';return}
+  items=d.items||[];$('#msg').textContent=`${items.length}건 · ${new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'})} 기준`;render();
+ }catch(_){$('#msg').textContent='서버에 연결하지 못했습니다.'}
+ finally{loading=false}
+}
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-tab]');if(t){tab=t.dataset.tab;lsSet('ip-results-tab',tab);render();return}
+ const b=e.target.closest('[data-act]');if(!b)return;const it=items[+b.dataset.i];
+ if(b.dataset.act==='copy')copy(textOf(it));
+ if(b.dataset.act==='copyrep')copy(it.data.report||'');
+ if(b.dataset.act==='dl')download(fileName(it),textOf(it));
+ if(b.dataset.act==='all'){const rows=items.filter(i=>i.kind===tab);if(!rows.length)return;download(`${(TABS.find(x=>x[0]===tab)||[,''])[1].replace(/\s+/g,'_')}_전체.md`,rows.map(textOf).join('\n\n---\n\n'))}
+});
+$('#load').onclick=load;
+$('#code').addEventListener('keydown',e=>{if(e.key==='Enter')load()});
+$('#code').value=ls(KEY,'');
+render();
+if($('#code').value)load();
+})();
+</script>
+</body>
+</html>
